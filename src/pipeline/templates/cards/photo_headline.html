@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    position: relative;
+    background: #0f1114;
+    color: #ffffff;
+    padding: 60px 68px 64px;
+    row-gap: 32px;
+  }
+  .photo-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .photo-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.08) brightness(0.9);
+  }
+  .photo-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 16, 0.45) 0%,
+      rgba(10, 12, 16, 0.08) 32%,
+      rgba(10, 12, 16, 0.62) 64%,
+      rgba(10, 12, 16, 0.94) 100%
+    );
+  }
+  header, main, footer { position: relative; z-index: 2; }
+  header {
+    font: 600 24px/1.2 var(--sans);
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  main {
+    align-items: flex-end;
+    padding-bottom: 12px;
+  }
+  article {
+    --title: 76px;
+    --text: 36px;
+  }
+  body.body article, body.ending article {
+    --title: 62px;
+    --text: 35px;
+  }
+  .tag-chip {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    background: #f2c94c;
+    color: #161513;
+    font: 700 24px/1 var(--sans);
+    letter-spacing: 0.08em;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.18;
+    margin-bottom: 24px;
+    text-shadow: 0 6px 26px rgba(0, 0, 0, 0.55);
+  }
+  p {
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.6;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+  footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding-top: 24px;
+    font: 500 22px/1 var(--sans);
+    color: rgba(255, 255, 255, 0.68);
+    letter-spacing: 0.12em;
+  }
+{% endblock %}
+{% block page %}
+  <div class="photo-stage">
+    <img src="{{ photo_uri }}" alt="">
+  </div>
+  <header>
+    <b>{{ brand }}</b>
+    <time>{{ day }}</time>
+  </header>
+  <main>
+    <article>
+      <div class="tag-chip">{% if card.kind == 'cover' %}今日聚焦{% elif card.kind == 'ending' %}互动话题{% else %}观察 · {{ "%02d"|format(number) }}{% endif %}</div>
+      <h1>{{ card.title }}</h1>
+      {% if card.body %}<p>{{ card.body }}</p>{% endif %}
+    </article>
+  </main>
+  <footer>
+    <span>REALITY COVER</span>
+    <span>{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+  </footer>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 109px; --text: 54px; --ink: #193c47; --paper: #fff4bf; --marker: #ffb980;
+    padding: 64px 137px 56px; color: var(--ink); row-gap: 112px;
+    background-color: #c1e3d9;
+    background-image: linear-gradient(#7facaa70 2px, transparent 2px), linear-gradient(90deg,#7facaa70 2px, transparent 2px);
+    background-size: 42px 42px;
+  }
+  header, footer { margin-inline: -62px; font-size: 34px; font-weight: 700; }
+  header strong { display: flex; gap: 20px; align-items: center; }
+  time, footer { font-family: "Liberation Mono", monospace; }
+  main { position: relative; isolation: isolate; }
+  main::before, main::after {
+    content: ""; position: absolute; inset: -61px -66px; z-index: -1;
+    background: var(--paper); border: 3px solid; border-radius: 6px;
+    box-shadow: 5px 9px 0 #284e5230;
+  }
+  main::before { transform: rotate(-3deg); background: #fffdf1; }
+  .tape {
+    position: absolute; top: -92px; left: calc(50% - 155px);
+    width: 310px; height: 79px; transform: rotate(-4deg); opacity: .92;
+    background: repeating-linear-gradient(60deg, #f58e77 0 18px, #fbc9ac 18px 33px);
+    clip-path: polygon(0 0,100% 0,98% 23%,100% 39%,98% 55%,100% 77%,98% 100%,0 100%,2% 82%,0 61%,2% 46%,0 25%,2% 8%);
+  }
+  article { text-align: center; }
+  h1 { line-height: 1.4; font-weight: 900; }
+  h1 span { background: linear-gradient(transparent 73%, var(--marker) 73% 94%, transparent 94%); }
+  p { font-weight: 500; }
+  .doodle { width: 100%; height: calc(343px * var(--scale)); margin: 42px auto; }
+  footer { justify-content: flex-end; font-size: 32px; gap: 24px; }
+  footer i { margin-right: auto; border-bottom: 5px dashed; width: 138px; }
+  .body { --title: 93px; --text: 62px; --paper: #fffdf3; --marker: #f9d468; }
+  .body main::before { background: #ffe7ad; transform: rotate(2.5deg); }
+  .body .tape { left: 24px; width: 212px; background: #7bcab7 radial-gradient(#fffdf5 5px,transparent 6px) 0 0/32px 32px; }
+  .body article { text-align: left; }
+  .body p {
+    text-wrap: wrap; line-height: 1.75; margin-top: 50px;
+    background: linear-gradient(to top, #9bbbc3 2px, transparent 2px) 0 0/100% 1.75em;
+  }
+  .body .doodle { height: calc(181px * var(--scale)); margin: 32px 0 0; }
+  .ending { --title: 70px; --text: 72px; --paper: #ffe2d3; --marker: #fff2ad; }
+  .ending .doodle { margin: 0 auto 36px; }
+  .ending p { margin-top: 36px; line-height: 1.45; font-weight: 700; }
+  .ending .tape { background: repeating-linear-gradient(-47deg, #60ae98 0 12px, #a7e1d1 12px 26px); transform: rotate(3deg); }
+{% endblock %}
+{% macro stationery() %}
+  <svg class="doodle" viewBox="0 0 800 360" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id="flower" fill="#fffdf1">
+        <path d="M-24-27C-47-90 40-94 28-30 82-75 105 8 38 9 111 49 15 92 11 36-3 114-88 56-32 19-102 24-82-60-24-27Z"/>
+        <circle r="25" fill="#ffc034"/>
+      </g>
+      <path id="star" d="M0-42Q3-4 32 0 4 4 0 39-4 4-32 0-4-4 0-42Z" fill="#ffcb41"/>
+    </defs>
+    {% if card.kind == 'ending' %}
+      <g transform="rotate(-7 400 185)">
+        <path d="M211 116L389 30Q400 24 411 30L589 116V321H211Z" fill="#79cbb6"/>
+        <path d="M256 208V85H543V215" fill="#fffdf2"/>
+        <path d="M301 127h192m-192 36h153" stroke="#8bada7" stroke-width="6"/>
+        <path d="M211 116l189 120 189-120v205H211z" fill="#b7e1cc"/>
+        <path d="M211 321l186-125 192 125z" fill="#d2f1defa"/>
+        <path d="M400 268C284 205 366 156 400 203 428 154 511 205 400 268Z" fill="#ff8977"/>
+      </g>
+      <use href="#flower" transform="translate(166 235) scale(.89)"/>
+      <use href="#star" x="668" y="94"/>
+      <path d="M142 125l-24-9m59-23-13-28M647 222l35 4m-43 35 29 20"/>
+    {% else %}
+      <path d="M47 287C66 225 173 290 212 253S192 201 160 235C100 300 289 356 412 262" stroke-width="9" stroke-dasharray="20 17"/>
+      <use href="#star" x="328" y="147"/>
+      <use href="#star" transform="translate(702 224) scale(.76)"/>
+      <use href="#flower" transform="translate(155 101) rotate(-15)"/>
+      <g transform="translate(407 268) rotate(-32)">
+        <path d="M0 0L115-48H340Q378-43 378 0T340 48H115Z" fill="#ffddaa"/>
+        <path d="M115-48Q88-35 109-16 85 0 109 16 88 35 115 48H296V-48Z" fill="#ffc035"/>
+        <path d="M109-16H277V16H109" fill="#ffdd70" stroke-width="6"/>
+        <path d="M302-48H352Q379-48 379-23V23Q379 48 352 48H302Z" fill="#ff9582"/>
+        <rect x="266" y="-50" width="46" height="100" rx="8" fill="#8fd4c4"/>
+        <path d="M288-37V37" stroke-width="5"/>
+        <path d="M0 0l43-18q-11 18 0 36Z" fill="currentColor"/>
+      </g>
+      <path d="M449 106l-8-30m-38 51-27-19m210 175 10 30m26-57 26 16"/>
+    {% endif %}
+  </svg>
+{% endmacro %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="55" height="55" viewBox="0 0 60 60" stroke="currentColor" stroke-width="4">
+      <circle cx="30" cy="30" r="27" fill="#ffda54"/>
+      <path d="M18 30q5 17 24 5M26 17l-1 6m13-4-1 6" fill="none" stroke-linecap="round"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main>
+  <div class="tape"></div>
+  <article>
+    {% if card.kind == 'ending' %}{{ stationery() }}{% endif %}
+    <h1><span>{{ card.title }}</span></h1>
+    {% if card.kind == 'cover' %}{{ stationery() }}{% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == 'body' %}{{ stationery() }}{% endif %}
+  </article>
+</main>
+<footer><i></i>{{ "%02d / %02d"|format(number, total) }}</footer>
+{% endblock %}

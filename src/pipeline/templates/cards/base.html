@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<style>
+  :root {
+    --sans: {% if font %}{{ font|tojson }}, {% endif %}"Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --serif: {% if font %}{{ font|tojson }}, {% endif %}"Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "SimSun", var(--sans);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1080px; height: 1440px; overflow: hidden;
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 44px;
+    font: 400 36px/1.4 var(--sans);
+  }
+  header, footer { display: flex; justify-content: space-between; align-items: center; }
+  main { display: flex; align-items: center; min-width: 0; }
+  article {
+    --scale: 1; width: 100%; min-width: 0;
+    overflow-wrap: anywhere; line-break: strict;
+  }
+  h1, p { text-wrap: balance; }
+  h1 { font-size: calc(var(--title) * var(--scale)); line-height: 1.22; }
+  p { font-size: calc(var(--text) * var(--scale)); line-height: 1.6; }
+  svg { display: block; }
+  {% block styles %}{% endblock %}
+</style>
+<body class="{{ card.kind }}">
+{% block page %}{% endblock %}
+<script>
+  // The live template browser and PNG export share the same measured line breaks.
+  window.cardFits = (async () => {
+    await document.fonts.ready;
+    const frame = document.querySelector('main');
+    const content = document.querySelector('article');
+    for (let size = 100; size >= 60; size -= 2) {
+      content.style.setProperty('--scale', size / 100);
+      if (content.offsetHeight <= frame.clientHeight &&
+          content.scrollWidth <= frame.clientWidth) return true;
+    }
+    return false;
+  })()
+  if (window.parent !== window) {
+    window.cardFits.then(ok => window.parent.postMessage(ok ? 'card-ready' : 'card-overflow', '*'))
+  }
+</script>
+</body>
+</html>

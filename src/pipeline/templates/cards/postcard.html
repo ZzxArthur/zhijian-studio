@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 111px; --text: 53px; --paper: #fff3d9; --navy: #203f53; --brick: #ac3b2c;
+    --sky: #89c2ca; --rock: #427590; --ice: #d5e6d8; --far: #4e8478; --hill: #93ac60;
+    --pine: #174b4e; --sun: #ffdf82;
+    position: relative; isolation: isolate; color: var(--navy);
+    padding: 80px 100px 78px; row-gap: 30px; font-family: var(--serif);
+    background: repeating-linear-gradient(-52deg, #bc4732 0 47px, #fff4d7 48px 91px, #35687b 92px 139px, #fff4d7 140px 184px);
+  }
+  body::before { content: ""; position: absolute; inset: 24px; background: var(--paper); z-index: -1; }
+  .grain { position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; opacity: .27; }
+  header, footer { font-size: 33px; font-weight: 700; }
+  header strong { display: flex; align-items: center; gap: 20px; letter-spacing: .05em; }
+  time { font: 34px "Liberation Mono", monospace; }
+  article { text-align: center; }
+  h1 { font-weight: 900; line-height: 1.28; text-wrap: pretty; -webkit-text-stroke: .013em; }
+  p { font-weight: 600; line-height: 1.57; }
+  .stamp { display: block; width: 100%; height: calc(448px * var(--scale)); margin: 38px auto 34px; overflow: visible; }
+  footer { gap: 26px; color: var(--brick); }
+  footer svg { flex: none; }
+  footer i { flex: 1; border-bottom: 3px dashed #9e9481; }
+  footer span { font: 700 37px "Liberation Mono", monospace; letter-spacing: .06em; }
+  .body { --title: 93px; --text: 58px; --paper: #fff9e8; }
+  .body article { text-align: left; }
+  .body h1 { color: var(--brick); }
+  .body p { text-wrap: pretty; line-height: 1.8; margin-top: 38px; background: linear-gradient(to top,#c3c9bc 2px,transparent 2px) 0 0/100% 1.8em; }
+  .body .stamp { height: calc(248px * var(--scale)); margin: 48px 0 4px; }
+  .ending {
+    --title: 70px; --text: 75px; --sky: #ed965f; --rock: #a74934; --ice: #f5bd77;
+    --far: #705262; --hill: #aa6951; --pine: #31334a; --sun: #fff4b4;
+  }
+  .ending .stamp { height: calc(348px * var(--scale)); margin: 0 auto 46px; }
+  .ending h1 { color: var(--brick); }
+  .ending p { margin-top: 35px; font-weight: 700; line-height: 1.49; }
+{% endblock %}
+{% macro postage() %}
+  <svg class="stamp" viewBox="0 0 900 458">
+    <defs>
+      <mask id="perforations">
+        <rect width="810" height="432" fill="white"/>
+        {% for x in range(15,810,30) %}
+          <circle cx="{{ x }}" cy="0" r="8.2"/><circle cx="{{ x }}" cy="432" r="8.2"/>
+        {% endfor %}
+        {% for y in range(15,432,29) %}
+          <circle cy="{{ y }}" cx="0" r="8.2"/><circle cy="{{ y }}" cx="810" r="8.2"/>
+        {% endfor %}
+      </mask>
+      <clipPath id="valley"><rect x="25" y="25" width="760" height="382"/></clipPath>
+      <g id="pine" fill="var(--pine)">
+        <path d="M0-143L-22-82L-12-86L-35-42L-24-46L-48-5L-5-13V5H5V-13L48-5L25-46L36-42L11-86L22-82Z"/>
+      </g>
+      <g id="cabin">
+        <path d="M0 0V32L23 58V86" stroke="#203343" stroke-width="8" fill="none"/>
+        <path d="M-26 0L24-7" stroke="#203343" stroke-width="11"/>
+        <path d="M-30 75H74L87 91L94 128V174L79 188H-37L-48 173V127L-42 89Z" fill="#af2a1b"/>
+        <path d="M-35 79H55L67 128V184H-38L-48 172V127Z" fill="#ef5130"/>
+        <path d="M-38 87H81L91 129H-47Z" fill="#173a4b"/>
+        <path d="M-31 91L-38 123H-23L-7 91ZM31 91L12 123H31L50 91Z" fill="#498694"/>
+        <path d="M-46 133H91M-43 171H90M-1 86V133M47 86L52 132" stroke="#fff4d6" stroke-width="5"/>
+        <path d="M-36 188H80" stroke="#263c47" stroke-width="8"/>
+      </g>
+    </defs>
+    <g transform="translate(-9 25) rotate(-2 405 216)" style="filter:drop-shadow(3px 7px 6px #3e332c38)">
+      <g mask="url(#perforations)">
+        <rect width="810" height="432" fill="#fffdf1"/>
+        <g clip-path="url(#valley)">
+          <rect width="810" height="432" fill="var(--sky)"/>
+          <circle cx="225" cy="123" r="67" fill="var(--sun)"/>
+          <path fill="#fff9df" d="M10 121H68Q77 103 117 108Q141 76 188 111L272 119Z
+            M494 82H546Q563 56 603 67Q629 29 687 72L763 81Z M517 144H707Q678 135 608 137Z"/>
+          <path d="M0 235L96 170L165 212L212 182L271 218L387 83L425 129L461 112L617 236L680 165L810 197V380H0Z" fill="var(--rock)"/>
+          <path d="M86 178L96 170L130 193L94 187L74 193ZM252 245L387 83L425 129L461 112L566 196L464 141L510 203L419 145L376 191L401 134L382 124L362 169L351 155L303 231L324 170Z" fill="var(--ice)"/>
+          <path d="M387 83L425 129L461 112L523 163L460 129L426 143L395 121L381 140L373 128L353 142Z" fill="#fff8e2"/>
+          <path d="M-4 178Q177 194 310 267Q500 352 822 237V430H0" fill="var(--far)"/>
+          <path d="M808 195Q694 184 492 275T0 310V427H810Z" fill="var(--hill)"/>
+          <path d="M-30 296Q287 253 445 302T817 313V427H0Z" fill="#dcad56"/>
+          <path d="M-20 221Q124 249 202 315T456 426H0ZM812 224Q690 237 593 339L422 418H810Z" fill="var(--pine)"/>
+          {% for i in range(13) %}
+            <use href="#pine" transform="translate({{ 13 + 20*i }} {{ 271 + 7*i }}) scale({{ 0.97 - 0.055*i + i%2*0.12 }})"/>
+            <use href="#pine" transform="translate({{ 800 - 20*i }} {{ 255 + 9*i }}) scale({{ 0.82 - 0.036*i + i%3*0.13 }})"/>
+          {% endfor %}
+          <path d="M0 178L810 37" stroke="#183541" stroke-width="4.5"/>
+          <use href="#cabin" transform="translate({{ 556 if card.kind == 'cover' else 250 if card.kind == 'ending' else 560-35*number }} {{ 81 if card.kind == 'cover' else 134 if card.kind == 'ending' else 81+6.1*number }})"/>
+          <path d="M0 360Q151 304 323 371T810 301V442H0" fill="var(--far)"/>
+          <path d="M257 421Q660 329 825 321V423Z" fill="var(--pine)"/>
+          {% for x, y, s in [(50,427,1.32),(136,425,0.68),(190,437,0.77),(709,454,1.15),(782,469,1.42)] %}
+            <use href="#pine" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+          {% endfor %}
+        </g>
+      </g>
+    </g>
+    <g transform="translate(830 331) rotate(-16)" fill="none" stroke="#8d3425" opacity=".9">
+      {% for y in [-30,-10,10,30] %}
+        <path d="M-257 {{ y }}q35-17 71 0t74 0" stroke-width="3.5"/>
+      {% endfor %}
+      <circle r="102" stroke-width="5"/><circle r="91" stroke-width="2"/>
+      <path d="M-83-30H83M-83 30H83" stroke-width="3"/>
+      <path d="M-58 2L-58-9L-40-4L-13-4L-35-24H-19L11-5H40Q63 1 39 8H12L-20 25H-34L-12 8H-42L-58 13Z" fill="#8d3425"/>
+      {% for i in [-1,0,1] %}
+        <path transform="translate({{ i*32 }} -55)" d="M0-11L3-3L12-3L5 2L8 11L0 6L-8 11L-5 2L-12-3L-3-3Z" fill="#8d3425"/>
+      {% endfor %}
+      <path d="M-32 55Q0 72 32 55M-19 51Q0 59 19 51" stroke-width="4"/>
+    </g>
+  </svg>
+{% endmacro %}
+{% block page %}
+<svg class="grain" width="1080" height="1440">
+  <pattern id="pulp" width="180" height="180" patternUnits="userSpaceOnUse">
+    <filter id="fleck"><feTurbulence baseFrequency=".55" stitchTiles="stitch" numOctaves="4"/></filter>
+    <rect width="180" height="180" filter="url(#fleck)"/>
+  </pattern>
+  <rect width="1080" height="1440" fill="url(#pulp)"/>
+</svg>
+<header>
+  <strong>
+    <svg width="62" height="46" viewBox="0 0 62 46" stroke="var(--brick)" stroke-width="4" stroke-linejoin="round" fill="none">
+      <rect x="2" y="3" width="58" height="40" rx="3"/><path d="M4 6L31 27L58 6M3 41L22 21M59 41L40 21"/>
+    </svg>{{ brand }}
+  </strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == "ending" %}{{ postage() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == "cover" %}{{ postage() }}{% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == "body" %}{{ postage() }}{% endif %}
+  </article>
+</main>
+<footer>
+  <svg width="115" height="60" viewBox="0 0 115 60" fill="currentColor">
+    <path d="M0 34L109 1L71 57L47 43L31 56V39ZM18 34L36 35L84 12ZM38 42V46L45 40L80 16ZM52 39L70 49L95 14Z" fill-rule="evenodd"/>
+  </svg>
+  <i></i><span>{{ "%02d / %02d"|format(number,total) }}</span>
+</footer>
+{% endblock %}

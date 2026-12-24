@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 123px; --text: 51px; --ink: #261c1a; --paper: #ffecc4; --red: #ab371f; --label: #f6aa50;
+    background: var(--red); color: var(--paper); padding: 64px 76px 0; row-gap: 16px;
+  }
+  .paper { position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; opacity: .33; }
+  header { border-bottom: 3px solid; padding-bottom: 23px; }
+  header strong { display: flex; align-items: center; gap: 16px; font: 800 36px var(--sans); letter-spacing: .06em; }
+  time { font: bold 34px "Liberation Mono", monospace; letter-spacing: .04em; }
+  h1 { font-weight: 900; letter-spacing: -.035em; line-height: 1.16; text-wrap: pretty; }
+  p { margin-top: 40px; line-height: 1.5; font-family: var(--serif); font-weight: 700; text-wrap: pretty; }
+  footer { position: relative; margin-inline: -76px; }
+  .deck { width: 100%; height: 610px; }
+  .index { font: bold 32px "Liberation Mono", monospace; letter-spacing: .085em; }
+  .body { background: var(--paper); color: var(--ink); --title: 95px; --text: 63px; }
+  .body header, .body h1 { color: var(--red); }
+  .body p { margin-top: 46px; font-weight: 600; line-height: 1.62; text-wrap: pretty; }
+  .body .deck { height: 374px; }
+  .ending { --title: 74px; --text: 75px; background: #241d1e; }
+  .ending h1 { color: var(--label); letter-spacing: .01em; font-family: var(--serif); }
+  .ending article, .ending p, .ending h1 { text-align: center; text-wrap: balance; }
+  .ending p { font-weight: 800; line-height: 1.46; margin-top: 35px; }
+  .ending .deck { height: 470px; }
+{% endblock %}
+{% block page %}
+<svg class="paper" width="1080" height="1440">
+  <pattern id="fibres" width="180" height="180" patternUnits="userSpaceOnUse">
+    <filter id="grain"><feTurbulence baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="180" height="180" filter="url(#grain)"/>
+  </pattern>
+  <rect width="1080" height="1440" fill="url(#fibres)"/>
+</svg>
+<header>
+  <strong>
+    <svg width="76" height="45" viewBox="0 0 76 45" fill="none" stroke="currentColor" stroke-width="5">
+      <circle cx="22" cy="22.5" r="19"/><circle cx="54" cy="22.5" r="19"/>
+      <path stroke-width="4" d="M16 22.5h12m20 0h12"/>
+    </svg>{{ brand }}
+  </strong>
+  <time>{{ day|replace("-", ".") }}</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>
+  {% set cover = card.kind == 'cover' %}
+  {% set end = card.kind == 'ending' %}
+  <svg class="deck" viewBox="0 0 1080 {{ 610 if cover else (470 if end else 374) }}" fill="none">
+    <defs>
+      <linearGradient id="brass" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#fff6cf"/><stop offset=".31" stop-color="#d99952"/>
+        <stop offset=".57" stop-color="#ffedbd"/><stop offset="1" stop-color="#966048"/>
+      </linearGradient>
+      <linearGradient id="dial">
+        <stop stop-color="#8d8a82"/><stop offset=".2" stop-color="#f9eed0"/>
+        <stop offset=".62" stop-color="#d3c2a3"/><stop offset=".76" stop-color="#fffbec"/><stop offset="1" stop-color="#8c7765"/>
+      </linearGradient>
+      <linearGradient id="glint" x1=".15" y1="0" x2=".7" y2="1">
+        <stop stop-color="#fbefcf" stop-opacity="0"/><stop offset=".46" stop-color="#f5ebde" stop-opacity=".32"/>
+        <stop offset=".62" stop-color="#c5beb7" stop-opacity=".14"/><stop offset="1" stop-color="#b49385" stop-opacity="0"/>
+      </linearGradient>
+      <g id="tonearm">
+        <circle r="93" fill="#211c1c"/><circle r="83" stroke="#706257" stroke-width="3"/>
+        <circle r="72" fill="url(#brass)"/><circle r="58" fill="#2e2725"/>
+        <rect x="-33" y="-105" width="66" height="84" rx="8" fill="url(#dial)"/>
+        <path d="M-35-90H35M-35-72H35M-35-54H35" stroke="#47372e" stroke-width="6"/>
+        <path id="arm" d="M0 12V264Q0 289-18 305L-125 399" stroke="#201c1b" stroke-width="40"/>
+        <use href="#arm" stroke-width="30" style="stroke:url(#dial)"/>
+        <path d="M-7 10V265Q-7 286-23 299L-124 388" stroke="#fff2cb" stroke-width="5"/>
+        <path d="M8 10V265Q8 291-12 311L-113 403" stroke="#ab8154" stroke-width="6"/>
+        <circle r="45" fill="url(#dial)"/><circle r="31" fill="#211e20"/>
+        <circle r="17" fill="url(#brass)"/><path d="M-10 6L10-6" stroke="#382a26" stroke-width="5"/>
+        <g transform="translate(-115 390) rotate(49)">
+          <path d="M0 10H103V0" stroke="#fce7ba" stroke-width="9"/>
+          <rect x="-24" y="-42" width="48" height="123" rx="5" fill="#e6713a" stroke="#211817" stroke-width="5"/>
+          <path d="M-30-26H30V54H-30Z" fill="#211c1c"/>
+          <path d="M-23-20V47M22-20V47" stroke="#59524a" stroke-width="5"/>
+          <circle cy="4" r="9" fill="url(#dial)"/><circle cy="34" r="7" fill="url(#dial)"/>
+        </g>
+      </g>
+    </defs>
+    {% if not cover %}
+      <path d="M0 101H1080V500H0Z" fill="{{ 'var(--red)' if end else '#ed9e51' }}"/>
+      <path d="M0 119H1080M0 139H1080" stroke="var(--ink)" stroke-width="4"/>
+    {% endif %}
+    <g transform="{{ 'translate(382 461)' if cover else 'translate(540 330) scale(.72)' if end else 'translate(363 254) scale(.54)' }}">
+      <circle cy="18" r="444" fill="#1d1311" opacity=".4"/>
+      <circle r="445" fill="url(#brass)"/><circle r="437" fill="#211e1d"/>
+      <circle r="427" stroke="#ceb998" stroke-width="9" stroke-dasharray="4 10"/>
+      <circle r="413" stroke="#746358" stroke-width="4"/>
+      <circle r="404" fill="#131316"/>
+      <g transform="rotate({{ -19 if end else 8 * number }})">
+        {% for angle in [0,180] %}
+          <path transform="rotate({{ angle }})" d="M0 0L-401-35A403 403 0 0 1-66-397Z" fill="url(#glint)"/>
+          <path transform="rotate({{ angle }})" d="M0 0L-322-240A402 402 0 0 1-294-274Z" fill="#fff5ea" opacity=".08"/>
+        {% endfor %}
+      </g>
+      {% for radius in range(151,401,5) %}
+        <circle r="{{ radius }}" stroke="{{ '#272528' if loop.index % 10 == 0 else '#a3a3a7' }}"
+                stroke-opacity="{{ '.72' if loop.index % 10 == 0 else '.26' }}" stroke-width="{{ 8 if loop.index % 10 == 0 else 1.6 }}"/>
+      {% endfor %}
+      <circle r="135" fill="var(--label)"/><circle r="121" stroke="#ae5634" stroke-width="2"/>
+      <path d="M-116-6A116 116 0 0 1 116-6Z" fill="var(--red)"/>
+      {% for i in range(3) %}<path d="M-67 {{ -40-i*13 }}Q-33 {{ -86-i*13 }} 0 {{ -40-i*13 }}T67 {{ -40-i*13 }}" stroke="var(--paper)" stroke-width="6"/>{% endfor %}
+      <circle r="22" fill="var(--ink)"/><circle r="12" fill="url(#dial)"/>
+      <text class="index" text-anchor="middle" y="67" fill="var(--ink)" style="font-size:{{ 36 if cover else 43 }}px">{{ "%02d/%02d"|format(number,total) }}</text>
+    </g>
+    {% if cover %}
+      <use href="#tonearm" transform="translate(922 161) rotate(19)" style="filter:drop-shadow(6px 12px 5px #210d107d)"/>
+      <circle cx="937" cy="516" r="50" fill="#291d19"/><circle cx="937" cy="516" r="39" fill="url(#dial)"/>
+      <path d="M937 484V506" stroke="var(--ink)" stroke-width="6"/>
+    {% elif end %}
+      {% for x in [120,960] %}
+        <circle cx="{{ x }}" cy="297" r="47" fill="#231e1c"/><circle cx="{{ x }}" cy="297" r="35" fill="url(#brass)"/>
+        <path d="M{{ x }} 269v19" stroke="#211d1e" stroke-width="7"/>
+      {% endfor %}
+    {% else %}
+      <use href="#tonearm" transform="translate(729 98) scale(.56) rotate({{ 21 + number * 2 }})"/>
+      {% for i in range(7) %}<rect x="{{ 808 + i*26 }}" y="206" width="11" height="87" rx="6" fill="#502b21"/>{% endfor %}
+    {% endif %}
+  </svg>
+</footer>
+{% endblock %}

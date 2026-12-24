@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 112px; --text: 52px; --ink: #221f1c; --paper: #f7f4e9;
+    padding: 62px 74px; color: var(--ink); background: var(--paper);
+    font-family: var(--serif); gap: 32px;
+  }
+  .paper { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .29; }
+  header {
+    border-top: 10px solid; border-bottom: 8px double;
+    padding: 18px 0 22px; gap: 24px;
+  }
+  header strong { letter-spacing: .09em; font-size: 44px; }
+  header time { font-size: 30px; white-space: nowrap; }
+  header svg { flex: 1; height: 40px; }
+  article { text-align: center; }
+  h1 { font-weight: 900; line-height: 1.26; -webkit-text-stroke: .015em; }
+  p { font-weight: 600; line-height: 1.56; }
+  .typewriter { width: 100%; height: 414px; margin: 36px 0; }
+  footer { gap: 24px; font-weight: bold; font-size: 31px; }
+  footer::before, footer::after { content: ""; flex: 1; border-top: 7px double; }
+  .body { --title: 102px; --text: 62px; }
+  .body article { text-align: left; }
+  .body p { line-height: 1.72; text-align: justify; text-wrap: pretty; }
+  .body h1 { text-wrap: wrap; }
+  .rule { width: 100%; height: 54px; margin: 48px 0; }
+  .body .rule { height: 90px; }
+  .ending { --title: 74px; --text: 77px; }
+  .ending p { font-weight: 800; }
+  .quill { height: 295px; width: 100%; margin: 45px 0 0; }
+{% endblock %}
+{% block page %}
+<svg class="paper" width="1080" height="1440">
+  <defs>
+    <pattern id="fibres" width="96" height="96" patternUnits="userSpaceOnUse">
+      <filter id="pulp"><feTurbulence baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/></filter>
+      <rect width="96" height="96" filter="url(#pulp)"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M1 0V6" stroke="var(--ink)" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <path d="M1 0V5" stroke="var(--paper)" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#fibres)"/>
+</svg>
+<header>
+  <strong>{{ brand }}</strong>
+  <svg viewBox="0 0 136 40" fill="currentColor">
+    <path d="M0 20L56 17L68 1L80 17L136 20L80 23L68 39L56 23Z"/>
+    <circle cx="68" cy="20" r="5" fill="var(--paper)"/>
+  </svg>
+  <time>{{ day[:4] }} 年 {{ day[5:7] }} 月 {{ day[8:] }} 日</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'cover' %}
+    <svg class="typewriter" viewBox="0 0 900 440" fill="var(--ink)">
+      <defs>
+        <g id="key">
+          <path d="M-5 0V18H5V0"/>
+          <ellipse rx="15" ry="10"/>
+          <ellipse rx="11" ry="7" fill="var(--paper)"/>
+          <ellipse rx="8.5" ry="5.5"/>
+          <path d="M-3 0H3" stroke="var(--paper)" stroke-width="2"/>
+        </g>
+        <g id="wing">
+          {% for i in range(13) %}
+            <path d="M{{ 27 + (i % 3) * 17 }} 205L170 209L{{ 31 + (i % 3) * 17 }} 210Z" transform="rotate({{ i * 6 - 29 }} 450 211)"/>
+          {% endfor %}
+          <path d="M153 107H231V120H153Z"/>
+          <rect x="138" y="89" width="33" height="52" rx="8"/>
+          <rect x="142" y="96" width="22" height="34" fill="url(#light)"/>
+          <path d="M239 137H288V62H270V95H224V158H239Z"/>
+          <circle cx="282" cy="88" r="11"/>
+          <circle cx="282" cy="88" r="5" fill="var(--paper)"/>
+          <path d="M212 155H305V243L233 307Z"/>
+          <path d="M221 163H275L249 275Z" fill="url(#light)"/>
+          <path d="M202 367V421Q232 432 260 421V400Z"/>
+        </g>
+      </defs>
+      <ellipse cx="451" cy="410" rx="346" ry="24" fill="url(#hatch)"/>
+      <path d="M234 102H197L122 42H53V53L117 56L195 121H234Z"/>
+      <rect x="42" y="37" width="85" height="18" rx="8"/>
+      <rect x="212" y="90" width="476" height="76" rx="7"/>
+      <path d="M295 160L281 10H619L605 160Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
+      <path d="M294 157L282 10L307 46L311 157Z M618 11L606 159H583Z" fill="url(#hatch)"/>
+      <g stroke="var(--ink)" stroke-width="4" stroke-dasharray="4 2 6 1 3 1 4 5">
+        <path d="M327 49H578M327 63H578M327 77H511"/>
+      </g>
+      <use href="#wing"/>
+      <use href="#wing" transform="translate(900 0) scale(-1 1)"/>
+      <rect x="201" y="108" width="498" height="19" rx="7"/>
+      <path d="M210 113H690" stroke="var(--paper)" stroke-width="2"/>
+      <path d="M309 100H329V136H309Z M571 100H591V136H571Z M419 137L429 113H471L481 137Z"/>
+      <path d="M284 144H616Q652 145 660 176L712 355V401L695 414H205L188 401V355L240 176Q248 145 284 144Z" stroke="var(--paper)" stroke-width="5"/>
+      <path fill="url(#light)" d="M252 177Q257 158 290 158H610Q643 158 648 177L685 303H659L619 196H281L241 303H215Z"/>
+      <path d="M247 193Q245 146 307 153H593Q655 146 653 193L631 235H269Z"/>
+      <g stroke="var(--paper)" fill="none">
+        <path d="M250 182Q260 156 300 156H600Q640 156 650 182M206 334L252 200H353Q371 240 450 240Q529 240 547 200H648L694 334" stroke-width="3"/>
+        <path d="M215 336L241 245H659L685 336Z M199 349H701V394H199Z" stroke-width="2"/>
+        <path d="M210 384H690" stroke-width="12" stroke-dasharray="2 3"/>
+        <ellipse cx="301" cy="177" rx="42" ry="11" stroke-width="3"/>
+        <ellipse cx="599" cy="177" rx="42" ry="11" stroke-width="3"/>
+        <ellipse cx="301" cy="177" rx="19" ry="5"/>
+        <ellipse cx="599" cy="177" rx="19" ry="5"/>
+        {% for i in range(-14, 15) %}
+          <path d="M450 227V178" transform="rotate({{ i * 3.6 }} 450 110)" stroke-width="2"/>
+        {% endfor %}
+      </g>
+      <path d="M242 253H658L679 330H221Z" fill="var(--paper)"/>
+      {% for row in range(3) %}
+        {% for k in range(11 + row) %}
+          <use href="#key" x="{{ 450 + (k - 5 - row / 2) * 34 }}" y="{{ 262 + row * 25 }}"/>
+        {% endfor %}
+      {% endfor %}
+      <rect x="321" y="325" width="258" height="17" rx="6" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M328 330H570" stroke="var(--paper)" stroke-width="2"/>
+    </svg>
+    {% else %}
+    <svg class="rule" viewBox="0 0 932 90" fill="var(--ink)">
+      <path d="M0 41H390L420 45L390 49H0Z M932 41H542L512 45L542 49H932Z"/>
+      {% if card.kind == 'body' %}
+        <circle cx="466" cy="45" r="42"/>
+        <text x="466" y="62" font-size="54" font-weight="700" text-anchor="middle" fill="var(--paper)">{{ number - 1 }}</text>
+      {% else %}
+        <path d="M466 0L477 34L510 45L477 56L466 90L455 56L422 45L455 34Z"/>
+      {% endif %}
+    </svg>
+    {% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == 'ending' %}
+    <svg class="quill" viewBox="0 0 650 300" fill="var(--ink)">
+      <ellipse cx="243" cy="277" rx="148" ry="15" fill="url(#hatch)"/>
+      <path d="M228 224Q347 27 547 5Q512 94 445 131L466 102L427 140Q396 155 330 162L350 148L305 162Q275 168 228 224Z"/>
+      <path d="M273 166Q337 48 429 26L409 45Q452 8 547 5Q405 57 273 166Z" fill="url(#hatch)"/>
+      <path d="M246 199Q336 96 518 20Q383 88 246 199Z" fill="var(--paper)"/>
+      <path d="M220 228Q277 114 456 47Q318 103 230 235Z"/>
+      {% for i in range(14) %}
+        <path d="M{{ 321 + 11 * i }} {{ 145 - i * 6 }}l42 -13l-42 16Z" fill="var(--paper)"/>
+      {% endfor %}
+      <path d="M173 179H258V194H249V209L283 221L300 270L274 282H156L132 270L149 221L183 209V194H173Z"/>
+      <path d="M181 184H251M161 223H269M150 266H283" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M158 230H200V260H146ZM263 228L272 259H245V228Z" fill="url(#light)"/>
+      <path d="M343 264C625 187 500 259 452 256S451 195 534 233Q560 245 617 231Q564 253 532 238C466 205 415 257 456 251S586 193 343 264Z"/>
+    </svg>
+    {% endif %}
+  </article>
+</main>
+<footer>第 {{ number }} 页　共 {{ total }} 页</footer>
+{% endblock %}

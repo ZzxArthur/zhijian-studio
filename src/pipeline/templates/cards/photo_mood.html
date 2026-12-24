@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    position: relative;
+    background: #141517;
+    color: #1a1917;
+    padding: 58px 64px 58px;
+    row-gap: 32px;
+  }
+  .photo-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .photo-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.92) contrast(1.04);
+  }
+  .photo-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 15, 18, 0.36) 0%, rgba(14, 15, 18, 0.08) 42%, rgba(14, 15, 18, 0.35) 100%);
+  }
+  header, main, footer { position: relative; z-index: 2; }
+  header {
+    color: rgba(255, 255, 255, 0.92);
+    font: 500 25px/1.2 var(--sans);
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+  main {
+    align-items: flex-end;
+    padding-bottom: 10px;
+  }
+  article {
+    background: rgba(252, 250, 245, 0.84);
+    backdrop-filter: blur(22px) saturate(1.2);
+    -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 26px;
+    padding: 56px 58px 54px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+    --title: 58px;
+    --text: 35px;
+  }
+  body.body article, body.ending article {
+    --title: 50px;
+    --text: 34px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    color: #181614;
+    margin-bottom: 22px;
+  }
+  p {
+    font-family: var(--sans);
+    color: #38332d;
+    line-height: 1.64;
+  }
+  footer {
+    color: rgba(255, 255, 255, 0.86);
+    font: 500 23px/1 var(--sans);
+    letter-spacing: 0.12em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+{% endblock %}
+{% block page %}
+  <div class="photo-stage">
+    <img src="{{ photo_uri }}" alt="">
+  </div>
+  <header>
+    <b>{{ brand }}</b>
+    <time>{{ day }}</time>
+  </header>
+  <main>
+    <article>
+      <h1>{{ card.title }}</h1>
+      {% if card.body %}<p>{{ card.body }}</p>{% endif %}
+    </article>
+  </main>
+  <footer>
+    <span>DAILY FRAME</span>
+    <span>{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+  </footer>
+{% endblock %}

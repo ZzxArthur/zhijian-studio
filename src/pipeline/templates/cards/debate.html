@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 118px; --text: 56px; --red: #e33925; --blue: #1647cd;
+    --ink: #161b2e; --paper: #fff6e3;
+    padding: 64px 76px 0; background: var(--paper); color: var(--ink); gap: 34px;
+  }
+  header { border-bottom: 4px solid; padding-bottom: 26px; }
+  strong { display: flex; gap: 22px; align-items: center; }
+  time, .count { font: 700 34px "Liberation Sans", Arial, sans-serif; }
+  .count { text-align: center; display: block; margin: 0 auto; }
+  article { text-align: center; }
+  h1 { font-weight: 900; -webkit-text-stroke: .028em; line-height: 1.16; }
+  p { margin-top: 42px; font-weight: 500; line-height: 1.48; }
+  .cover footer { position: relative; margin: 0 -76px; }
+  .cover .count { position: absolute; bottom: 60px; width: 100%; }
+  .body {
+    --title: 107px; --text: 68px;
+    --voice: {{ 'var(--blue)' if number % 2 else 'var(--red)' }};
+    background: var(--voice); color: var(--paper);
+  }
+  .body article { text-align: left; }
+  .body h1 { text-wrap: wrap; }
+  .body p {
+    color: var(--ink); position: relative; background: var(--paper);
+    margin: 58px 0 64px; padding: 56px 60px 68px; border-radius: 54px;
+    text-wrap: wrap; line-height: 1.55;
+  }
+  .body p::after {
+    content: ""; position: absolute; top: calc(100% - 2px);
+    {{ 'right' if number % 2 else 'left' }}: 80px;
+    width: 96px; height: 70px; background: inherit;
+    clip-path: polygon(0 0,100% 0,{{ '100%' if number % 2 else '0' }} 100%);
+  }
+  .body footer, .ending footer { padding-bottom: 66px; gap: 28px; }
+  .body .line, .ending .line { height: 4px; flex: 1; background: currentColor; }
+  .ending { --title: 75px; --text: 92px; }
+  .ending h1 { color: var(--blue); }
+  .ending p { font-weight: 800; line-height: 1.36; }
+  .ending .line:first-child { color: var(--red); }
+  .ending .line:last-child { color: var(--blue); }
+  .echo { width: 100%; height: 320px; margin-bottom: 68px; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="84" height="53" viewBox="0 0 84 53">
+      <path fill="{{ 'var(--paper)' if card.kind == 'body' else 'var(--red)' }}"
+            d="M0 0H49V33H21L7 46V33H0Z"/>
+      <path fill="{{ 'var(--ink)' if card.kind == 'body' else 'var(--blue)' }}"
+            d="M35 8H84V41H77V53L63 41H35Z"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace("-", ".") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == "ending" %}
+    <svg class="echo" viewBox="0 0 760 320">
+      <g transform="rotate(-7 200 140)">
+        <path d="M120 18H335a110 110 0 0 1 0 220H184l-98 66 16-68A110 110 0 0 1 120 18Z" fill="var(--red)"/>
+        <path d="M91 130h68m39 0h71" stroke="var(--paper)" stroke-width="24" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(6 530 150)">
+        <path d="M430 26H642a110 110 0 0 1 18 218l14 58-95-56H430a110 110 0 0 1 0-220Z" fill="var(--blue)" style="mix-blend-mode:multiply"/>
+        {% for x in (457, 535, 613) %}
+          <circle cx="{{ x }}" cy="138" r="22" fill="var(--paper)"/>
+        {% endfor %}
+      </g>
+    </svg>
+    {% endif %}
+    <h1>{{ card.title }}</h1>
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>
+  {% if card.kind == "cover" %}
+  <svg viewBox="0 0 1080 546" width="1080" height="546">
+    <defs>
+      <pattern id="screen" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(35)">
+        <circle cx="6.5" cy="6.5" r="3.2" fill="var(--paper)"/>
+      </pattern>
+      <g id="speaker">
+        <path fill="currentColor" d="M-20 550V95Q72-22 230 21C330 44 384 114 383 200
+          L442 280Q447 292 428 295L391 302L403 328L318 349L400 365Q385 375 384 390
+          Q387 447 339 448L265 440L270 490L364 550Z"/>
+        <path d="M121 120Q193 5 342 85Q246-38 78 30L-17 90V312L66 260Z" fill="url(#screen)"/>
+        <path d="M130 200C52 130 13 304 132 315M106 271Q70 236 107 224M243 156Q284 134 347 150"
+              stroke="var(--paper)" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M243 212Q285 155 348 208Q296 247 243 212Z" fill="var(--paper)"/>
+        <circle cx="314" cy="205" r="19" fill="currentColor"/>
+        <path d="M170 434L267 495L265 440Z" fill="url(#screen)"/>
+        <path d="M-30 482L270 552H-30Z" fill="var(--ink)"/>
+        <path d="M-30 450L313 552" stroke="var(--paper)" stroke-width="9"/>
+      </g>
+    </defs>
+    <use href="#speaker" color="var(--red)"/>
+    <use href="#speaker" color="var(--blue)" transform="translate(1080 0) scale(-1 1)"/>
+    <path fill="var(--red)" d="M502 179L550 62L587 74L542 153L584 144L519 257L538 174Z"/>
+    <path fill="var(--blue)" d="M460 321L542 289L520 317L612 321L505 345L516 323Z"/>
+    <path fill="var(--ink)" d="M469 380L539 365L531 382L600 406L512 395L517 380Z"/>
+  </svg>
+  {% else %}
+    <i class="line"></i>
+  {% endif %}
+  <span class="count">{{ "%02d / %02d"|format(number, total) }}</span>
+  {% if card.kind != "cover" %}<i class="line"></i>{% endif %}
+</footer>
+{% endblock %}

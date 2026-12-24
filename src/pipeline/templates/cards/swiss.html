@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 135px; --text: 56px;
+    --red: #ff502b; --black: #151511; --ivory: #f8f5ea;
+    --accent: var(--black);
+    padding: 53px 65px 49px; gap: 30px;
+    color: var(--black); background: var(--red);
+  }
+  header, footer {
+    font-weight: 800; font-size: 33px; border-top: 5px solid;
+    align-items: flex-start; padding-top: 13px;
+  }
+  header b { display: flex; gap: 14px; align-items: center; }
+  time, footer { font-family: "Liberation Sans", Arial, sans-serif; letter-spacing: -.035em; }
+  main { align-items: stretch; }
+  .cover main, .ending main { margin-inline: -65px; }
+  :is(.cover, .ending) article :is(h1, p) { padding-inline: 65px; }
+  article { align-self: center; }
+  h1 { font-weight: 900; line-height: 1.09; letter-spacing: -.055em; -webkit-text-stroke: .022em; text-wrap: pretty; }
+  p { margin-top: 40px; font-weight: 600; line-height: 1.42; text-wrap: pretty; letter-spacing: -.018em; }
+  .geometry { margin: 58px 0 0; height: 546px; }
+  .body { --title: 101px; --text: 69px; --accent: var(--red); background: var(--ivory); }
+  .body .geometry { margin: 50px 0 0; height: 206px; width: 100%; }
+  .body p { font-weight: 500; line-height: 1.55; }
+  .ending { --title: 76px; --text: 91px; --accent: var(--red); color: var(--ivory); background: var(--black); }
+  .ending .geometry { margin: 0 0 60px; height: 376px; }
+  .ending h1 { color: var(--red); }
+  .ending p { margin-top: 30px; font-weight: 800; line-height: 1.28; letter-spacing: -.04em; }
+  footer { align-items: center; }
+  .number { display: flex; gap: 20px; align-items: center; }
+  .number i { display: block; width: 130px; border-top: 4px solid; }
+{% endblock %}
+{% set cover = card.kind == "cover" %}
+{% set ending = card.kind == "ending" %}
+{% macro rosette() %}
+<svg class="geometry" width="1080" viewBox="0 0 1080 {{ 546 if cover else (376 if ending else 234) }}" preserveAspectRatio="xMidYMid slice">
+  {% if cover %}
+  <g transform="translate(567 287) rotate(-21)">
+    {% for i in range(22) %}
+    <path d="M-17-91Q-203-228 44-680H134Q-132-189 1-91Z" fill="var(--black)" transform="rotate({{ i*360/22 }})"/>
+    {% endfor %}
+    <circle r="104" fill="var(--black)"/>
+    <circle r="77" fill="var(--ivory)"/>
+    <path d="M-35 0H35M0-35V35" stroke="var(--black)" stroke-width="21" transform="rotate(21)"/>
+  </g>
+  {% elif ending %}
+    {% for i in range(16) %}
+    <ellipse cx="{{86+i*61}}" cy="188" rx="131" ry="{{ 202 - (i-7.5)**2*2.25 }}"
+             transform="rotate(34 {{86+i*61}} 188)" stroke-width="15" fill="none" stroke="var(--red)"/>
+    {% endfor %}
+    <circle cx="540" cy="188" r="72" fill="var(--ivory)"/>
+  {% else %}
+    {% for i in range(10) %}
+    <g transform="translate({{54+i*108}} 117) rotate({{-45+i*10+number*12}})">
+      <rect width="61" height="213" x="-30.5" y="-106.5" fill="{{ 'var(--accent)' if i<number+1 else 'var(--black)' }}"/>
+    </g>
+    {% endfor %}
+  {% endif %}
+</svg>
+{% endmacro %}
+{% block page %}
+<header>
+  <b><svg width="43" height="43" fill="currentColor"><circle cx="21.5" cy="21.5" r="21"/></svg>{{ brand }}</b>
+  <time>{{ day|replace("-"," / ") }}</time>
+</header>
+<main><article>
+  {% if ending %}{{ rosette() }}{% endif %}
+  <h1>{{ card.title }}</h1>
+  {% if not ending %}{{ rosette() }}{% endif %}
+  <p>{{ card.body }}</p>
+</article></main>
+<footer>
+  <span class="number">{{ "%02d"|format(number) }}<i></i>{{ "%02d"|format(total) }}</span>
+  <svg width="112" height="53" viewBox="0 0 112 53" fill="none" stroke="currentColor" stroke-width="10">
+    {% if ending %}<path d="M60 26H108"/><circle cx="28" cy="26" r="20"/>
+    {% else %}<path d="M0 26.5H102M80 4L103 26.5L80 49"/>{% endif %}
+  </svg>
+</footer>
+{% endblock %}

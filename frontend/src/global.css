@@ -1,0 +1,325 @@
+@import 'tailwindcss';
+:root {
+  --ink: #272622;
+  --muted: #78766d;
+  --accent: #ae442e;
+  --soft: #faeee8;
+  --line: #e4e1d9;
+  --paper: #f9f8f4;
+  --green: #356455;
+  --serif: 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h2 {
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.44;
+}
+h3 {
+  font-weight: 600;
+  font-size: 16px;
+}
+a,
+button,
+select,
+label:has(input[type='checkbox']) {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+button,
+a {
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  line-height: 1.4;
+}
+svg.lucide {
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+:focus-visible {
+  outline: 3px solid #b86b4966;
+  outline-offset: 2px;
+}
+input:not([type='radio'], [type='checkbox'], [type='file']),
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid #dad7cf;
+  border-radius: 8px;
+  background-color: white;
+  padding: 8px 12px;
+  line-height: 1.6;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #b8705e !important;
+  box-shadow: 0 0 0 3px #ae442e0f;
+}
+textarea {
+  resize: vertical;
+  display: block;
+}
+select {
+  padding-right: 31px;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16' fill='none' stroke='%2356534c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+input:is([type='radio'], [type='checkbox']) {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+::placeholder {
+  color: #9e9b92;
+}
+.btn,
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.3;
+  border: 1px solid #dcd9d0;
+  background: white;
+  border-radius: 8px;
+  padding: 0 15px;
+  min-height: 38px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+.btn:hover:not(:disabled),
+.icon-btn:hover:not(:disabled) {
+  background: #f6f4ed;
+  border-color: #c9c5ba;
+}
+.btn.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.btn.primary:hover:not(:disabled) {
+  background: #993522;
+  border-color: #993522;
+}
+.btn.ghost,
+.icon-btn {
+  background: transparent;
+  border-color: transparent;
+}
+.btn.small {
+  min-height: 32px;
+  padding: 0 11px;
+  gap: 6px;
+  font-size: 13px;
+}
+.btn.danger,
+.icon-btn.danger {
+  color: #b13725;
+}
+.btn.danger:hover:not(:disabled),
+.icon-btn.danger:hover:not(:disabled) {
+  background: #fcf0ed;
+  border-color: #eed5ce;
+}
+.icon-btn {
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  flex-shrink: 0;
+  color: #716e65;
+}
+.icon-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: transparent;
+}
+.panel {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 3px #40311b03;
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.field > span:first-child,
+.field > label:first-child {
+  font-weight: 500;
+}
+.field :is(input, textarea, select) {
+  font-weight: 400;
+}
+.segmented {
+  display: inline-flex;
+  border-radius: 9px;
+  background: #efeee8;
+  border: 1px solid #e9e6de;
+  padding: 3px;
+  gap: 3px;
+  align-items: stretch;
+}
+.segmented > button {
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 13px;
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: #69665f;
+}
+.segmented > button:hover {
+  color: var(--accent);
+}
+.segmented > button.active {
+  background: white;
+  box-shadow: 0 1px 3px #3f30121a;
+  color: var(--ink);
+}
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 13px;
+  color: var(--muted);
+  padding: 44px 20px;
+  text-align: center;
+}
+.muted {
+  color: var(--muted);
+}
+.notice {
+  position: fixed;
+  z-index: 1200;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 32px;
+  background: #213e34;
+  color: white;
+  min-width: 160px;
+  max-width: min(560px, 93vw);
+  width: max-content;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  box-shadow: 0 6px 26px #382d1d26;
+  overflow-wrap: anywhere;
+}
+.notice.error {
+  background: #8c3829;
+}
+.notice button {
+  opacity: 0.8;
+  padding: 3px;
+  margin-left: 6px;
+}
+.dialog-shade {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #26221c66;
+  backdrop-filter: blur(2px);
+}
+.studio-dialog {
+  overflow-y: auto;
+  max-width: 100%;
+  max-height: 92dvh;
+  outline: 0;
+  background: #fffefa;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 16px 60px #20170935;
+  overscroll-behavior: contain;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.dialog-head h2 {
+  font-size: 20px;
+  font-weight: 650;
+}
+@media (max-width: 600px) {
+  .studio-dialog {
+    padding: 18px;
+  }
+  .dialog-shade {
+    padding: 10px;
+  }
+  .btn {
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 11px;
+  }
+  .segmented > button {
+    padding: 5px 9px;
+  }
+}

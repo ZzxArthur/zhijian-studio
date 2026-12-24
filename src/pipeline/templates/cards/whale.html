@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 121px; --text: 53px; --glow: #a0f4e3;
+    padding: 70px 86px 54px; gap: 36px; isolation: isolate;
+    color: #f0fffc; background: #092c49;
+  }
+  .depths { position: absolute; inset: 0; z-index: -1; }
+  header { font-size: 33px; letter-spacing: .06em; color: #d0f8f6; }
+  time, footer { font: 500 32px "Liberation Serif", serif; font-variant-numeric: lining-nums; letter-spacing: .13em; }
+  header b { display: flex; align-items: center; gap: 20px; }
+  footer { color: #b2d9df; }
+  main { margin-bottom: 504px; text-align: center; }
+  article { font-family: var(--serif); }
+  h1 { font-weight: 900; line-height: 1.33; -webkit-text-stroke: .012em; }
+  p { margin-top: 34px; line-height: 1.48; font-weight: 600; }
+  .body { --title: 90px; --text: 63px; }
+  .body main { margin: 0 0 204px; text-align: left; }
+  .body p { text-wrap: pretty; margin-top: 52px; font: 500 calc(var(--scale) * var(--text))/1.63 var(--sans); }
+  .body h1 { color: var(--glow); text-wrap: pretty; }
+  .ending { --title: 66px; --text: 81px; }
+  .ending h1 { color: var(--glow); }
+  .ending main { margin: 348px 0 10px; }
+  .ending p { font-weight: 700; }
+{% endblock %}
+{% block page %}
+{% set closing = card.kind == 'ending' %}
+{% set cover = card.kind == 'cover' %}
+<svg width="1080" height="1440" class="depths" viewBox="0 0 1080 1440">
+  <defs>
+    <radialGradient id="sea" cx="64%" cy="{{ '22%' if closing else '65%' }}" r="61%">
+      <stop stop-color="#87ecd9"/><stop offset=".29" stop-color="#21b6b8"/>
+      <stop offset=".58" stop-color="#036083"/><stop offset="1" stop-color="#041c3a"/>
+    </radialGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      {% if closing %}
+        <stop stop-color="#051e42" stop-opacity=".8"/><stop offset=".2" stop-color="#08233b" stop-opacity="0"/>
+        <stop offset=".42" stop-color="#031f3f" stop-opacity=".8"/><stop offset="1" stop-color="#031936"/>
+      {% else %}
+        <stop stop-color="#041c3c"/><stop offset="{{ '.44' if cover else '.73' }}" stop-color="#042c4a" stop-opacity=".86"/>
+        <stop offset="{{ '.65' if cover else '.91' }}" stop-color="#045571" stop-opacity="0"/>
+        <stop offset="1" stop-color="#02162f"/>
+      {% endif %}
+    </linearGradient>
+    <linearGradient id="back" x2=".15" y2="1">
+      <stop stop-color="#41a3ba"/><stop offset=".29" stop-color="#105779"/>
+      <stop offset=".68" stop-color="#082c58"/><stop offset="1" stop-color="#041730"/>
+    </linearGradient>
+    <linearGradient id="belly" x2=".9" y2=".25">
+      <stop stop-color="#d6fcf2"/><stop offset=".55" stop-color="#77cddd"/>
+      <stop offset="1" stop-color="#166587"/>
+    </linearGradient>
+    <path id="shoal" d="M-24 0Q-9-9 14-2L23-8L21 0L24 7L14 2Q-9 10-24 0"/>
+    <g id="whale">
+      <path d="M331 188Q345 270 520 334Q494 275 416 194" fill="#156484"/>
+      <path fill="url(#back)" stroke="#89eada" stroke-width="3" d="M21 132Q20 110 91 91C210 52 349 50 465 90Q525 101 556 82Q579 68 590 78Q566 91 597 105C702 142 764 150 809 106Q818 89 783 48Q765 22 721 10Q792-3 844 52Q884 24 945 46Q902 53 878 88Q850 110 835 126C751 255 462 247 340 256C192 266 60 207 21 132Z"/>
+      <path d="M21 132C82 184 209 163 288 190Q391 221 509 217C605 216 743 193 818 140C708 252 474 238 342 257Q117 270 21 132" fill="url(#belly)"/>
+      <g fill="none" stroke="#175d80" stroke-width="2.3">
+        {% for i in range(8) %}
+        <path d="M{{38+i*9}} {{151+i*3}} Q{{139+i*7}} {{271-i*11}} {{331+i*16}} {{255-i*5}}"/>
+        {% endfor %}
+      </g>
+      <path d="M21 132C88 183 190 153 268 184" stroke="#031632" stroke-width="6" fill="none"/>
+      <circle cx="278" cy="174" r="10" fill="#07152b" stroke="#65b9c4" stroke-width="2"/>
+      <circle cx="276" cy="171" r="3" fill="white"/>
+      <path d="M324 192Q361 176 411 210Q475 272 593 306Q464 337 347 245" fill="url(#back)"/>
+      <path d="M348 245Q459 332 592 306Q462 357 348 245" fill="#81d5dd"/>
+      <path d="M48 111Q244 36 439 88Q246 49 48 111M605 113Q748 178 803 123Q752 161 605 113" fill="#86e7db"/>
+      {% for i in range(27) %}
+        <ellipse cx="{{70 + 17*i}}" cy="{{119 + (i*19)%31}}" rx="{{2 + i%5}}" ry="2" fill="#91ede0" opacity=".32"/>
+      {% endfor %}
+    </g>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#sea)"/>
+  <g fill="#d9fff0" opacity=".16" transform="translate(0 {{ -643 if closing else 0 }})">
+    {% for n in range(11) %}
+      <path d="M{{650+n*35}} 520L{{ -640+n*169}} 1460l{{13+37*n%120}} 0Z"/>
+    {% endfor %}
+  </g>
+  <rect width="1080" height="1440" fill="url(#shadow)"/>
+  {% for n in range(148) %}
+    <circle cx="{{n*359%1081}}" cy="{{n*n*27%1441}}" r="{{n%4+1}}" fill="white" opacity="{{0.08+n%5*0.055}}"/>
+  {% endfor %}
+  <g transform="{{ 'translate(880 220) scale(-.74 .74) rotate(-8 380 160)' if closing else ('translate(58 809) rotate(10 444 142)' if cover else 'translate(330 1124) scale(.48) rotate(8 440 165)') }}">
+    <use href="#whale"/>
+    {% for i in [1,2,3,4,5,6,7,8] %}
+      <circle cx="{{99 + i*31%65}}" cy="{{70 - i*14}}" r="{{3+i*7%10}}" fill="none" stroke="#d1fff6" opacity=".72" stroke-width="2"/>
+    {% endfor %}
+  </g>
+  {% for i in range(19) %}
+    <use href="#shoal" fill="{{ '#094364' if cover else '#72c8cc' }}" opacity=".74"
+         transform="translate({{804+i*49%284}} {{(759 if cover else (234 if closing else 1171)) + i*51%98 - (i*49%284)*0.26}}) rotate(-15) scale({{0.25 + i%6*0.076}})"/>
+  {% endfor %}
+  <path d="M0 1152Q130 1182 238 1292T681 1350Q917 1224 1080 1176V1440H0Z" fill="#0c4261" opacity=".62"/>
+  <path d="M0 1192Q292 1326 607 1355Q866 1341 1080 1235V1440H0Z" fill="#041c37"/>
+  {% for x in [20,35,60,1012,1053,1074] %}
+  <path d="M{{x}} 1410q-48 -72 0 -145t0 -115q75 70 28 127t-28 133" fill="#041c37" transform="rotate({{x%23-11}} {{x}} 1410)"/>
+  {% endfor %}
+</svg>
+<header><b>
+  <svg width="67" height="40" fill="none" stroke="var(--glow)" stroke-width="5">
+    <path d="M0 12Q8 3 16 12T32 12T48 12T64 12 M0 29Q8 20 16 29T32 29T48 29T64 29"/>
+  </svg>{{ brand }}</b><time>{{ day|replace("-", ".") }}</time>
+</header>
+<main><article><h1>{{ card.title }}</h1><p>{{ card.body }}</p></article></main>
+<footer>
+  <span>{{ "%02d"|format(number) }}</span>
+  <svg width="{{ total * 32 }}" height="18">{% for i in range(total) %}
+    <circle cx="{{16+i*32}}" cy="9" r="{{8 if i+1==number else 4}}" fill="{{'#e1fff9' if i+1==number else '#527990'}}"/>
+  {% endfor %}</svg>
+  <span>{{ "%02d"|format(total) }}</span>
+</footer>
+{% endblock %}

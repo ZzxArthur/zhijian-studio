@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 114px; --text: 55px; --sage: #74865b;
+    padding: 76px 99px 70px; color: #244c38; font-family: var(--serif);
+    background: radial-gradient(ellipse at top, #fffdf0, #faf4e3 80%);
+    border: 22px solid #889976; outline: 2px solid #889976; outline-offset: -39px;
+  }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; mix-blend-mode: multiply; }
+  header, footer { font-size: 32px; letter-spacing: .06em; }
+  header strong { font-size: 36px; display: flex; align-items: center; gap: 19px; }
+  header { padding-bottom: 23px; border-bottom: 2px solid #9caa85; }
+  article { text-align: center; }
+  h1 { letter-spacing: .02em; line-height: 1.3; }
+  p { color: #394933; }
+  .flowers { width: 100%; height: calc(448px * var(--scale)); margin: 40px 0; }
+  footer { justify-content: center; gap: 32px; }
+  footer::before, footer::after { content: ""; width: 98px; border-bottom: 4px double var(--sage); }
+  .body { --title: 92px; --text: 64px; border-color: #f6f2db; }
+  .body article { text-align: left; }
+  .body h1 { color: #923e32; }
+  .body p { text-wrap: wrap; margin-top: 48px; }
+  .body .flowers { height: calc(268px * var(--scale)); margin: 45px 0 0; }
+  .ending { --title: 71px; --text: 77px; background: #eff0da; }
+  .ending .flowers { height: calc(365px * var(--scale)); margin: 0 0 48px; }
+  .ending h1 { color: #923e32; }
+  .ending p { margin-top: 36px; font-weight: 700; line-height: 1.52; }
+{% endblock %}
+{% macro branch() %}
+<svg class="flowers" viewBox="{{ '0 32 870 343' if card.kind == 'body' else '0 0 870 460' }}">
+  <defs>
+    <linearGradient id="petal" x2=".35" y2="1">
+      <stop stop-color="#ffeaca"/><stop offset=".35" stop-color="#f9a783"/>
+      <stop offset=".85" stop-color="#cb594e"/><stop offset="1" stop-color="#8b3831"/>
+    </linearGradient>
+    <g id="blossom">
+      {% for angle in [0,58,114,179,243,304,27,90,152,213,269,333] %}
+        <g transform="rotate({{ angle }}) scale({{ 0.74 if loop.index > 6 else 1 }})">
+          <path d="M0 2C-16-14-78-45-63-91Q-60-105-43-104Q-36-119-16-111C-10-129 13-126 22-114Q52-117 56-96C79-80 56-32 0 2Z"
+                fill="url(#petal)" stroke="#a0483d" stroke-width="2.3"/>
+          <path d="M0-12Q-52-55-52-87M-4-17Q-28-46-27-92M2-11Q-5-61-9-105M0-11Q23-65 22-102M0-13Q52-71 46-92" fill="none" stroke="#b14a40" stroke-width="1.7" opacity=".61"/>
+        </g>
+      {% endfor %}
+      <circle r="24" fill="#683c29"/>
+      {% for i in range(18) %}
+        <g transform="rotate({{ 20*i }})">
+          <path d="M2-7L0-{{ 34+i%3*5 }}" stroke="#ffd86b" stroke-width="2.5"/>
+          <ellipse cy="-{{ 34+i%3*5 }}" rx="3" ry="5" fill="#ffd765" stroke="#90521f"/>
+          <circle cy="-21" r="2.5" fill="#e98b2a"/>
+        </g>
+      {% endfor %}
+      <circle r="9" fill="#97a040"/>
+    </g>
+    <g id="leaf" stroke="#39573b" stroke-linejoin="round">
+      <path d="M0 0Q5-53 31-74C41-88 72-99 105-105 91-95 98-73 89-64 79-22 45-16 0 0Z" fill="#78925b" stroke-width="2.6"/>
+      <path d="M2-3Q59-42 104-104C84-32 77-28 2-3Z" fill="#385e3e"/>
+      <path d="M-10 11Q52-33 101-101M18-11L28-60M33-23L45-73M49-41L65-85M67-59L80-92M21-13L54-20M38-28L75-40M58-49L85-61M78-73L92-82" stroke="#bbc285" fill="none" stroke-width="2.2"/>
+    </g>
+    <g id="bud" stroke-width="2.5">
+      <path d="M1 1C-40-17-37-59-6-70Q18-81 29-53C39-21 22-3 1 1Z" fill="url(#petal)" stroke="#9a453b"/>
+      <path d="M-2 3Q-36-3-39-45Q-20-26 1-23Q22-42 38-47Q27-6-2 3Z" fill="#657f4d" stroke="#365538"/>
+    </g>
+  </defs>
+  <g transform="{{ 'translate(870 0) scale(-1 1)' if number % 2 == 0 else '' }}" stroke-linecap="round">
+    {% if card.kind == 'body' %}
+      <path d="M60 216Q189 170 425 235T818 188" stroke="#526a3b" stroke-width="8" fill="none"/>
+      <use href="#bud" transform="translate(104 204) rotate(-103) scale(.9)"/>
+      <use href="#leaf" transform="translate(172 197) rotate(-66) scale(1.1)"/>
+      <use href="#leaf" transform="translate(265 202) rotate(-95) scale(1.25 -1.25)"/>
+      <use href="#leaf" transform="translate(301 209) rotate(3)"/>
+      <use href="#leaf" transform="translate(377 224) rotate(99) scale(.76)"/>
+      <use href="#leaf" transform="translate(571 254) rotate(3) scale(1.18)"/>
+      <use href="#leaf" transform="translate(654 242) rotate(76)"/>
+      <use href="#bud" transform="translate(797 198) rotate(47)"/>
+      <use href="#blossom" transform="translate(493 211) scale(.98)"/>
+      <use href="#blossom" transform="translate(252 233) scale(.56)"/>
+    {% else %}
+      {% if card.kind == 'ending' %}<circle cx="445" cy="230" r="221" fill="#fff8e0" stroke="#93a47c" stroke-width="2"/>{% endif %}
+      <path d="M74 430Q365 392 521 222Q630 105 798 96L779 104Q633 126 529 232Q392 392 79 445Z" fill="#645538"/>
+      <g fill="none" stroke="#586038" stroke-width="7">
+        <path d="M241 401Q135 333 111 257M319 375Q302 269 229 143M343 365Q429 291 420 110M472 275Q605 352 743 296M639 142Q657 104 645 70"/>
+      </g>
+      <use href="#leaf" transform="translate(197 389) rotate(-102) scale(1.16)"/>
+      <use href="#leaf" transform="translate(168 348) rotate(16) scale(1.15)"/>
+      <use href="#leaf" transform="translate(319 361) rotate(-89) scale(1.32)"/>
+      <use href="#leaf" transform="translate(370 344) rotate(92) scale(1.26)"/>
+      <use href="#leaf" transform="translate(292 276) rotate(0) scale(1.48)"/>
+      <use href="#leaf" transform="translate(420 178) rotate(-72) scale(1.22)"/>
+      <use href="#leaf" transform="translate(605 316) rotate(92) scale(1.29)"/>
+      <use href="#leaf" transform="translate(674 311) rotate(8) scale(1.5)"/>
+      <use href="#leaf" transform="translate(675 122) rotate(72) scale(1.25)"/>
+      <use href="#leaf" transform="translate(687 118) rotate(-6) scale(.89)"/>
+      <use href="#bud" transform="translate(115 266) rotate(-25)"/>
+      <use href="#bud" transform="translate(422 118) rotate(8) scale(.82)"/>
+      <use href="#bud" transform="translate(646 80) rotate(-11) scale(.89)"/>
+      <use href="#bud" transform="translate(737 297) rotate(72)"/>
+      <use href="#blossom" transform="translate(220 133) rotate(-24) scale(.98 .85)"/>
+      <use href="#blossom" transform="translate(536 203) rotate(19) scale(1.32)"/>
+    {% endif %}
+  </g>
+</svg>
+{% endmacro %}
+{% block page %}
+<svg class="grain">
+  <pattern id="paper" width="136" height="136" patternUnits="userSpaceOnUse">
+    <filter id="pulp"><feTurbulence baseFrequency=".39" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="136" height="136" filter="url(#pulp)"/>
+  </pattern>
+  <rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>
+<header>
+  <strong>
+    <svg width="52" height="61" viewBox="0 0 52 61" fill="currentColor">
+      <path d="M26 59C8 51 5 46 0 23 21 28 25 31 26 59M25 34C10 17 23 8 26 0 37 8 38 19 25 34M27 52Q31 23 52 21 47 48 27 52"/>
+    </svg>{{ brand }}
+  </strong>
+  <time>{{ day|replace("-", " · ") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == 'ending' %}{{ branch() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'cover' %}{{ branch() }}{% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == 'body' %}{{ branch() }}{% endif %}
+  </article>
+</main>
+<footer>第 {{ number }} 页　共 {{ total }} 页</footer>
+{% endblock %}

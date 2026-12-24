@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    background: #faf7f2;
+    color: #1c1a17;
+    padding: 0;
+    display: grid;
+    grid-template-rows: 780px minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    height: 780px;
+    overflow: hidden;
+    background: #222;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 40px 64px;
+    color: #fffef9;
+    font: 500 24px/1.2 var(--sans);
+    letter-spacing: 0.14em;
+    background: linear-gradient(180deg, rgba(16, 15, 13, 0.56), transparent);
+  }
+  main {
+    padding: 46px 76px 20px;
+    align-items: center;
+  }
+  article {
+    --title: 56px;
+    --text: 34px;
+    font-family: var(--serif);
+  }
+  body.cover article {
+    --title: 64px;
+    --text: 34px;
+  }
+  .kicker {
+    font: 600 22px/1 var(--sans);
+    letter-spacing: 0.22em;
+    color: #9e472a;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-weight: 700;
+    color: #171512;
+    margin-bottom: 22px;
+    letter-spacing: 0.01em;
+  }
+  p {
+    font-family: var(--sans);
+    color: #4d473e;
+    line-height: 1.65;
+  }
+  footer {
+    margin: 0 76px;
+    padding: 24px 0 42px;
+    border-top: 1px solid #dfd7cb;
+    font: 500 22px/1 var(--sans);
+    color: #867d71;
+    letter-spacing: 0.1em;
+  }
+{% endblock %}
+{% block page %}
+  <div class="hero-photo">
+    <header>
+      <b>{{ brand }}</b>
+      <time>{{ day }}</time>
+    </header>
+    <img src="{{ photo_uri }}" alt="">
+  </div>
+  <main>
+    <article>
+      <div class="kicker">ISSUE · {{ "%02d"|format(number) }}</div>
+      <h1>{{ card.title }}</h1>
+      {% if card.body %}<p>{{ card.body }}</p>{% endif %}
+    </article>
+  </main>
+  <footer>
+    <span>EDITORIAL PHOTOGRAPHY</span>
+    <span>P.{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+  </footer>
+{% endblock %}

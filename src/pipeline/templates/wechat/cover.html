@@ -1,0 +1,206 @@
+{% extends style ~ ".html" %}
+{% block styles %}
+  {{ super() }}
+
+  /* 同一套 SVG、字体和配色。横图左文右画，方图标题居上、插画居下。 */
+  body.cover {
+    position: relative; isolation: isolate; width: 100vw; height: 100vh;
+    --outer: 34px; --top: 23px; --bottom: 24px; --limit: 64px;
+    --art-right: var(--outer); --art-bottom: var(--bottom);
+    --art-width: 424px; --art-height: 275px;
+    padding: var(--top) var(--outer) var(--bottom); gap: 10px;
+    grid-template-columns: minmax(0,1fr) 436px;
+    grid-template-rows: 45px minmax(0,1fr);
+  }
+  .cover header {
+    grid-column: 1 / -1; align-items: center; margin: 0;
+    font-size: 18px; letter-spacing: .02em; gap: 8px; padding: 0 0 11px;
+    border: none; border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .cover header :is(b,strong) {
+    font-size: 20px; gap: 10px; letter-spacing: .035em; white-space: nowrap;
+    padding: 0; border: 0; box-shadow: none; background: none; transform: none;
+  }
+  .cover header :is(svg,.seal) { zoom: .48; }
+  .cover header time {
+    font-size: 17px; padding: 0; border: 0; white-space: nowrap; letter-spacing: .04em;
+  }
+  body.cover main { margin: 0; padding: 0; align-items: center; position: static; }
+  .cover article { text-align: left; padding: 0; }
+  /* base.html 在 1 至 .6 之间量测缩放比例。映射到封面标题所需的完整字号区间。 */
+  body.cover article h1 {
+    font-size: calc(var(--limit) * (2 * var(--scale) - 1));
+    margin: 0; padding: 0; text-wrap: balance; line-height: 1.26;
+  }
+  .cover article p, .cover footer { display: none; }
+  .cover figure {
+    position: absolute; right: var(--art-right); bottom: var(--art-bottom);
+    width: var(--art-width); height: var(--art-height);
+  }
+  .cover figure > svg {
+    position: static; width: 100%; height: 100%; margin: 0; display: block;
+  }
+  .cover :is(.grain,.fibres,.paper) { width: 100%; height: 100%; }
+  @media (width: 500px) {
+    body.cover {
+      --outer: 29px; --top: 20px; --bottom: 21px; --limit: 59px;
+      --art-width: calc(100% - 2 * var(--outer)); --art-height: 202px;
+      grid-template-columns: minmax(0,1fr);
+      grid-template-rows: 43px minmax(0,1fr) var(--art-height);
+    }
+    .cover article { text-align: center; }
+  }
+  {% if style in ('vinyl','pixel','coast','debate','moonrise','latte') %}
+    body.cover {
+      --art-bottom: 0px; --art-right: 0px;
+      --art-height: auto; --art-width: 458px;
+    }
+    .cover figure > svg { height: auto; }
+    .cover figure .index { display: none; }
+    {% if style in ('moonrise','pixel','coast','latte') %}
+      @media (width:900px) {
+        .cover figure { mask-image: linear-gradient(to right, transparent, black 12%); }
+      }
+    {% endif %}
+    @media (width:500px) {
+      body.cover {
+        --art-width: 100%; --art-height: {{ 243 if style == 'debate' else 266 }}px; --bottom: 0px;
+      }
+      .cover figure > svg { height: 100%; }
+    }
+  {% elif style == 'whale' %}
+    body.cover { background: #041c3a; --art-width: 485px; --art-height: 383px; --art-bottom: 0px; --art-right: 0px; }
+    .cover figure { z-index: -1; mask-image: linear-gradient(90deg, transparent, black 20%); }
+    @media (width:500px) {
+      body.cover { --art-width: 500px; --art-height: 242px; --bottom: 0px; }
+      .cover figure { height: 500px; mask-image: none; }
+    }
+  {% elif style == 'notebook' %}
+    .cover main::before, .cover main::after { display: none; }
+    .cover .tape { display: none; }
+    body.cover article { padding: 16px; background: var(--paper); border: 2px solid; box-shadow: 5px 6px #17313344; }
+  {% elif style == 'botanical' %}
+    body.cover { border-width: 8px; outline-offset: -17px; --art-width: 404px; }
+  {% elif style == 'cinema' %}
+    body.cover { --outer: 53px; --art-width: 384px; --art-height: 227px; --art-bottom: 49px; grid-template-columns: minmax(0,1fr) 403px; }
+    body::before, body::after { width: 26px; background-size: 26px 28px; }
+    @media (width:500px) { body.cover { grid-template-columns: 1fr; --art-height: 178px; --art-bottom: 35px; --bottom: 40px; --art-width: calc(100% - 2 * var(--outer)); } }
+  {% elif style == 'porcelain' %}
+    .cover .fret { height: 17px; top: 6px; }
+    .cover .fret.bottom { top: auto; bottom: 6px; }
+    body.cover { --top: 30px; --bottom: 35px; --art-height: 234px; }
+    @media (width:500px) { body.cover { --art-height: 188px; } }
+  {% elif style == 'retro_paper' %}
+    body.cover::before { inset: 10px; border-width: 1px; outline-offset: -5px; }
+    body.cover { --top: 28px; }
+  {% elif style == 'postcard' %}
+    body.cover::before { inset: 11px; }
+    .cover figure { transform: scale(.94); }
+    body.cover { --top: 28px; }
+  {% elif style == 'gazette' %}
+    .cover header { border-top: 4px solid; border-bottom: 4px double; padding: 0; }
+  {% elif style == 'editorial' %}
+    body.cover { --art-height: 266px; --art-bottom: 30px; }
+    @media (width:500px) { body.cover { --art-height: 205px; } }
+  {% elif style.startswith('photo_') %}
+    body.cover {
+      background: #101215;
+      color: #fffdf7;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 42px minmax(0, 1fr);
+      --outer: 44px;
+      --top: 26px;
+      --bottom: 32px;
+      --limit: 62px;
+    }
+    .cover .cinema-bar, .cover .kicker, .cover .tag-chip, .cover .accent-line { display: none; }
+    .cover .photo-stage, .cover .hero-photo, .cover .top-shot, .cover .polaroid, .cover .frame-photo {
+      display: none;
+    }
+    .cover header {
+      position: relative;
+      z-index: 3;
+      color: rgba(255, 253, 245, 0.88);
+      background: none;
+      padding: 0 0 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    body.cover main {
+      position: relative;
+      z-index: 3;
+      align-items: flex-end;
+      padding: 0;
+    }
+    .cover article {
+      background: none !important;
+      backdrop-filter: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      text-align: left;
+      max-width: 78%;
+    }
+    body.cover article h1 {
+      color: {% if style == 'photo_film' %}#f6dc7a{% else %}#ffffff{% endif %};
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.78);
+    }
+    .cover figure {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cover figure > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84) contrast(1.06);
+    }
+    .cover figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 12, 16, 0.42) 0%, rgba(10, 12, 16, 0.16) 40%, rgba(10, 12, 16, 0.86) 100%);
+    }
+    @media (width: 500px) {
+      body.cover {
+        --outer: 32px;
+        --top: 24px;
+        --bottom: 28px;
+        --limit: 52px;
+        grid-template-rows: 40px minmax(0, 1fr);
+      }
+      .cover article { max-width: 100%; text-align: left; }
+    }
+  {% endif %}
+{% endblock %}
+{% block page %}
+  {{ super() }}
+  <figure></figure>
+  <script>
+    // 各主题的插画分别在正文、页脚或全幅背景中，保留同页定义的渐变、纸纹与图案。
+    (() => {
+      {% if style.startswith('photo_') %}
+        const img = document.querySelector('img')
+        const header = document.querySelector('header')
+        const main = document.querySelector('main')
+        if (header && header.parentElement !== document.body) document.body.prepend(header)
+        if (main && main.parentElement !== document.body) document.body.append(main)
+        if (img) document.querySelector('figure').append(img)
+      {% else %}
+        const art = document.querySelector('article > svg, footer > svg, .sky, .depths')
+        if (art) document.querySelector('figure').append(art)
+        {% if style == 'editorial' %}
+          if (art) art.setAttribute('preserveAspectRatio', 'xMaxYMid slice')
+        {% elif style == 'whale' %}
+          if (art) art.setAttribute('viewBox', innerWidth === 500 ? '0 220 1080 1080' : '0 455 1080 854')
+        {% elif style in ('vinyl','pixel','coast','debate','moonrise','latte') %}
+          if (art) art.setAttribute('preserveAspectRatio', 'xMidYMin slice')
+        {% endif %}
+      {% endif %}
+    })()
+  </script>
+{% endblock %}

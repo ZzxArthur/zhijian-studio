@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 112px; --text: 53px; --ink: #131313; --gold: #ebc988; --ivory: #fff6df;
+    background: radial-gradient(ellipse at 50% 62%,#322c22 0%,#161514 48%,#090a0b 94%);
+    padding: 73px 84px; gap: 28px; font-family: var(--serif); color: var(--ivory);
+  }
+  header, footer { color: var(--gold); }
+  header { border-bottom: 1px solid; padding-bottom: 24px; }
+  header strong { display: flex; gap: 23px; align-items: center; font-size: 37px; letter-spacing: .065em; }
+  time, footer { font: 400 34px Georgia,"Liberation Serif",serif; letter-spacing: .08em; }
+  footer { gap: 31px; }
+  footer::before, footer::after { content:""; flex:1; height:1px; background: currentColor; }
+  article { text-align: center; }
+  h1 {
+    font-weight: 900; line-height: 1.26;
+    background: linear-gradient(165deg,#e8bd7e 2%,#fff2ce 35%,#dbaf6a 74%,#ffeec3);
+    background-clip: text; color: transparent;
+  }
+  p { font-weight: 600; line-height: 1.58; }
+  .board { width: 100%; height: 476px; margin: 27px 0 34px; }
+  .body { --title: 96px; --text: 64px; }
+  .body p { text-align: justify; text-wrap: pretty; line-height: 1.65; }
+  .rule { width: 100%; height: 160px; margin: 38px 0; }
+  .ending { --title: 67px; --text: 85px; }
+  .ending p { line-height: 1.44; font-weight: 800; margin-top: 37px; }
+  .ending .board { height: 329px; margin: 0 auto 42px; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="51" height="51" viewBox="0 0 3 3" fill="currentColor">
+      <path d="M0 0h1v1H0ZM2 0h1v1H2ZM1 1h1v1H1ZM0 2h1v1H0ZM2 2h1v1H2Z"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace('-', ' · ') }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind != 'ending' %}<h1>{{ card.title }}</h1>{% endif %}
+    <svg class="{{ 'rule' if card.kind == 'body' else 'board' }}"
+         viewBox="{{ '0 0 912 160' if card.kind == 'body' else '0 0 940 500' }}">
+      <defs>
+        <linearGradient id="brass">
+          <stop stop-color="#aa7943"/><stop offset=".05" stop-color="#f9d490"/>
+          <stop offset=".13" stop-color="#a37036"/><stop offset=".22" stop-color="#f2c579"/>
+          <stop offset=".32" stop-color="#fff8d3"/><stop offset=".44" stop-color="#f7d58d"/>
+          <stop offset=".65" stop-color="#af7635"/><stop offset=".85" stop-color="#47321c"/>
+          <stop offset=".96" stop-color="#dba662"/><stop offset="1" stop-color="#fbe3ad"/>
+        </linearGradient>
+        <linearGradient id="onyx">
+          <stop stop-color="#ccac75"/><stop offset=".06" stop-color="#19181a"/>
+          <stop offset=".21" stop-color="#38383d"/><stop offset=".32" stop-color="#717075"/>
+          <stop offset=".45" stop-color="#27272a"/><stop offset=".63" stop-color="#101014"/>
+          <stop offset=".87" stop-color="#070708"/><stop offset="1" stop-color="#a18960"/>
+        </linearGradient>
+        <linearGradient id="tile" x2="0" y2="1">
+          <stop stop-color="#7f613b"/><stop offset=".5" stop-color="#dbb577"/>
+          <stop offset="1" stop-color="#92703e"/>
+        </linearGradient>
+        {% for name,glint,shine,dark in [('black','#f9eacf','#454446','#040405'),('gold','#fffbea','#f1c578','#603513')] %}
+        <radialGradient id="{{ name }}" cx=".29" cy=".21" r=".82">
+          <stop stop-color="{{ glint }}"/><stop offset=".16" stop-color="{{ shine }}"/>
+          <stop offset=".8" stop-color="{{ dark }}"/><stop offset=".94" stop-color="{{ dark }}"/>
+          <stop offset="1" stop-color="{{ shine }}"/>
+        </radialGradient>
+        {% endfor %}
+        <radialGradient id="aura">
+          <stop stop-color="#dbac62" stop-opacity=".31"/>
+          <stop offset="1" stop-color="#eeac53" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="shadow">
+          <stop/><stop offset=".51" stop-opacity=".9"/><stop offset="1" stop-opacity="0"/>
+        </radialGradient>
+        <g id="foot" stroke="#150e08" stroke-width="1.3">
+          <ellipse cx="21" cy="2" rx="117" ry="23" fill="url(#shadow)" stroke="none"/>
+          <path d="M-76-24Q0-43 76-24V-4C75 18-75 18-76-4Z"/>
+          <ellipse cy="-24" rx="76" ry="14"/>
+          <path d="M-72-26C-81-42-44-58-45-66H45C44-58 81-42 72-26C60-11-60-11-72-26Z"/>
+          <path d="M-75-9C-71 11 71 11 75-9M-72-32C-65-15 65-15 72-32"
+                fill="none" stroke="#e9cd93" opacity=".76" stroke-width="2"/>
+          <ellipse cy="-67" rx="49" ry="10"/>
+        </g>
+        <g id="king" fill="url(#brass)" stroke="#4b3014" stroke-width="1.5">
+          <use href="#foot"/>
+          <path d="M-48-68C-15-118-19-190-34-231H34C19-190 15-118 48-68C37-59-37-59-48-68Z"/>
+          <path d="M-46-76Q0-66 46-76M-39-86Q0-77 39-86" stroke="#896035" fill="none"/>
+          <ellipse cy="-224" rx="46" ry="13"/>
+          <ellipse cy="-239" rx="62" ry="15"/>
+          <path d="M-52-308Q0-323 52-308L34-247Q0-234-34-247Z"/>
+          <ellipse cy="-308" rx="53" ry="12"/>
+          <ellipse cy="-315" rx="49" ry="9"/>
+          <ellipse cy="-322" rx="20" ry="10"/>
+          <path d="M-9-325V-351H-28V-369H-9V-389H9V-369H28V-351H9V-325Z"/>
+          <path d="M-8-383V-366H-25M-6-352V-330M-45-303L-31-253" stroke="#ffedbb" stroke-width="2.5" fill="none"/>
+        </g>
+        <g id="rook" fill="url(#onyx)" stroke="#a28357" stroke-width="1.4">
+          <use href="#foot"/>
+          <path d="M-49-69Q-31-145-43-207H43Q31-145 49-69Q0-54-49-69Z"/>
+          <ellipse cy="-203" rx="54" ry="13"/>
+          <path d="M-49-206L-69-236L-71-285L-48-288V-263L-24-262V-288H24V-262L48-263V-288L71-285L69-236L49-206Q0-192-49-206Z"/>
+          <path d="M-68-243Q0-225 68-243M-65-234Q0-216 65-234M-45-84Q0-69 45-84" fill="none"/>
+        </g>
+        <g id="pawn" stroke="#694520" stroke-width="2">
+          <use href="#foot"/>
+          <path d="M-46-68Q-19-102-31-139H31Q19-102 46-68Q0-54-46-68Z"/>
+          <ellipse cy="-144" rx="44" ry="12"/>
+          <circle cy="-185" r="47" fill="url(#{{ 'gold' if card.kind=='ending' else 'black' }})"/>
+        </g>
+      </defs>
+      {% if card.kind == 'body' %}
+      <path d="M0 80H371M541 80H912" stroke="#c09a64" stroke-width="2"/>
+      <path d="M341 80L367 73L378 80L367 87ZM571 80L545 73L534 80L545 87Z" fill="var(--gold)"/>
+      <use href="#king" transform="translate(456 150) scale(.38)"/>
+      {% else %}
+      <ellipse cx="478" cy="227" rx="432" ry="232" fill="url(#aura)"/>
+      <path d="M8 468L239 245H701L932 468V480H8Z" fill="#161514" stroke="#bd9962" stroke-width="2"/>
+      {% for row in range(8) %}
+        {% set width = 924 * 8 / (16 - row) %}
+        {% set near = 924 * 8 / (15 - row) %}
+        {% set y = 245 + 223 * row / (16 - row) %}
+        {% set bottom = 245 + 223 * (row + 1) / (15 - row) %}
+        {% for col in range(row % 2, 8, 2) %}
+          <path d="M{{ 470 + (col-4)*width/8 }} {{ y }}h{{ width/8 }}L{{ 470 + (col-3)*near/8 }} {{ bottom }}h-{{ near/8 }}Z"
+                fill="url(#tile)" opacity="{{ 0.38 + row * 0.076 }}"/>
+        {% endfor %}
+      {% endfor %}
+      <path d="M8 468H932M8 476H932" stroke="#ebc988" stroke-width="2"/>
+      {% if card.kind == 'cover' %}
+      <use href="#pawn" fill="url(#onyx)" transform="translate(405 285) scale(.56)"/>
+      <use href="#pawn" fill="url(#onyx)" transform="translate(600 297) scale(.59)"/>
+      <use href="#rook" transform="translate(272 349) scale(.78)"/>
+      <use href="#rook" transform="translate(713 385) scale(.9)"/>
+      <use href="#pawn" fill="url(#onyx)" transform="translate(168 413) scale(.82)"/>
+      <use href="#king" transform="translate(518 411)"/>
+      {% else %}
+      <circle cx="470" cy="200" r="187" stroke="#bb935b" stroke-dasharray="3 9" stroke-width="3" fill="none"/>
+      <use href="#pawn" fill="url(#brass)" transform="translate(470 377) scale(1.38)"/>
+      {% endif %}
+      {% endif %}
+    </svg>
+    {% if card.kind == 'ending' %}<h1>{{ card.title }}</h1>{% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>{{ '%02d / %02d'|format(number, total) }}</footer>
+{% endblock %}

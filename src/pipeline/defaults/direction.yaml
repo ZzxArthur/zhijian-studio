@@ -1,0 +1,22 @@
+# 今日主题优先级为 CLI --topic、此处 manual_topic、自动选题。用完请清空。
+manual_topic: ""
+direction: "从普通人的小事切入，写技术怎样改变日常生活，也记录那些慢慢消失的物件。"
+interests: [人工智能, 数字生活, 老物件, 音乐, 职场, 幽默]
+persona: "爱翻旧抽屉的科技专栏作者，愿意把难懂的事讲给朋友听。"
+tone: "自然、具体，有一点冷幽默。少用口号，不编造第一人称经历或名人名言。"
+banned_topics: [博彩, 荐股, 饭圈撕扯]
+
+# 1 为周一，7 为周日。指定的星期优先，其余日期按权重抽选。可改成 schedule: {}
+schedule:
+  1: hot
+  3: hybrid
+  6: nostalgia
+  7: nostalgia
+weights: {hot: 4, nostalgia: 3, hybrid: 3}
+cooldown_days: 7
+
+brand: "日常存档"
+style: auto  # 也可指定模板代号，完整列表见 README 的「卡片样式」
+style_by_mode: {hot: editorial, nostalgia: retro_paper, hybrid: playful}
+font: ""  # 已安装的中文字体名，留空使用模板字体
+generate_images: false  # 仅真实模型模式可启用，另需 IMAGE_MODEL 等环境变量

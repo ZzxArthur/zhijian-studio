@@ -1,0 +1,5 @@
+# 工作台插画
+
+[首页打字机](public/typewriter.png) 为本项目使用内置 ImageGen 生成的透明背景插画，运行时由本地静态服务提供。原始生成提示词如下。
+
+> Wide 3:1 horizontal editorial spot illustration for the masthead of a Chinese independent writer's studio, on fully transparent background. A handsome retro mechanical typewriter with a muted brick red metal body, fine black ink round keys and a cream sheet of paper in the platen, slightly angled, central. To its left a short stack of two worn books, closed with a slim dark forest green fountain pen resting across them, with a few loose sheets. On the right a small steaming ivory coffee cup on a saucer and a leafy sprig. Single unified low horizontal vignette, slight 3/4 view, hand-engraved black ink lines, crosshatching and tiny speckled risograph fills of brick red, limited muted sage green and warm parchment. Ink shadows sketched along the baseline. A few tiny lively ink marks. Sophisticated 1950s New Yorker magazine spot art, sharp, delicate, readable at small size. Whole scene isolated, no table or room, no background, no text, no letters, no branding or UI. Keep all objects complete with spare transparent margin, arranged wide and low.

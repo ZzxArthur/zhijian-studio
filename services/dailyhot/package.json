@@ -1,0 +1,16 @@
+{
+  "name": "dailyhot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@hono/node-server": "^1.19.19",
+    "dailyhot-api": "^2.0.8"
+  }
+}

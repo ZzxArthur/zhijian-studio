@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 114px; --text: 54px; --gold: #ffcd86;
+    color: #fff0cf; background: radial-gradient(ellipse at 50% 47%, #691f27, #340f19 63%, #170e14);
+    padding: 74px 116px 72px; font-family: var(--serif);
+  }
+  body::before, body::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 62px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='60'%3E%3Crect x='14' y='18' width='34' height='24' rx='5' fill='%23cd955f'/%3E%3C/svg%3E") #120d12;
+  }
+  body::before { left: 0; }
+  body::after { right: 0; }
+  header, footer { color: var(--gold); font-size: 32px; }
+  header { border-bottom: 5px double #df995d; padding-bottom: 25px; }
+  header strong { display: flex; gap: 22px; align-items: center; letter-spacing: .08em; }
+  time, footer, .shot { font-family: "Liberation Mono", monospace; letter-spacing: .12em; }
+  footer { gap: 30px; font-size: 30px; }
+  footer::before, footer::after { content: ""; flex: 1; border-top: 5px double #df995d; }
+  article { text-align: center; }
+  h1 { line-height: 1.26; text-shadow: 0 5px 0 #861d14; }
+  p { color: #ffe6bf; }
+  .scene {
+    height: calc(395px * var(--scale)); width: 100%; margin: 54px auto;
+    outline: 2px solid #e7ab68; outline-offset: 8px;
+  }
+  .body { --title: 94px; --text: 65px; background: #21141b; }
+  .body article { text-align: left; }
+  .body h1 { color: var(--gold); }
+  .body p { margin-top: 44px; text-wrap: wrap; }
+  .body .scene { height: calc(216px * var(--scale)); margin: 70px auto 12px; }
+  .shot { color: #ec985e; font-size: 32px; display: flex; gap: 24px; align-items: center; margin-bottom: 32px; }
+  .shot::after { content: ""; flex: 1; height: 17px; background: repeating-linear-gradient(-55deg, #ec985e 0 24px, transparent 25px 46px); }
+  .ending { --title: 73px; --text: 82px; }
+  .ending .scene { border-radius: 50%; height: calc(350px * var(--scale)); width: calc(350px * var(--scale)); margin: 12px auto 58px; }
+  .ending h1 { color: var(--gold); }
+  .ending p { margin-top: 34px; font-weight: 700; line-height: 1.45; }
+{% endblock %}
+{% macro train() %}
+  {# A night train recedes across the frame as the story unfolds. #}
+  <svg class="scene" viewBox="{{ '380 0 400 400' if card.kind == 'ending' else '0 0 860 400' }}" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#3a1527"/><stop offset=".43" stop-color="#ce5333"/>
+        <stop offset=".62" stop-color="#ffb84f"/><stop offset="1" stop-color="#672132"/>
+      </linearGradient>
+      <linearGradient id="beam">
+        <stop stop-color="#fff9c1"/><stop offset="1" stop-color="#ffbc53" stop-opacity="0"/>
+      </linearGradient>
+      <g id="car">
+        <rect width="197" height="60" rx="9" fill="#210f19"/>
+        <path d="M6 5h184M1 45h195" stroke="#df6841" stroke-width="3"/>
+        {% for i in range(8) %}
+          <rect x="{{ 10+i*23 }}" y="15" width="17" height="21" rx="3" fill="{{ '#d46036' if i in [1, 6] else '#ffdf83' }}"/>
+        {% endfor %}
+        <path d="M12 58h38l-7 10H19zm135 0h38l-7 10h-24z" fill="#210f19"/>
+      </g>
+    </defs>
+    <rect width="860" height="400" fill="url(#sky)"/>
+    <circle cx="569" cy="153" r="123" fill="#ffb951" opacity=".38"/>
+    <circle cx="569" cy="153" r="106" fill="#ffe396"/>
+    <g fill="#ffe3a3">
+      {% for x,y in [(64,70),(129,40),(302,62),(351,112),(425,33),(704,69),(815,46)] %}
+        <path transform="translate({{ x }} {{ y }})" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+      {% endfor %}
+      <path d="M23 131l242-3 37 4zM343 109l162-6 49 6zM600 143l240-5-31 6zM405 192h238l-55 5z"/>
+    </g>
+    <path d="M0 142L70 162 127 145 219 185 288 157 353 194 411 178 479 215 639 205 780 134 860 174V254H0" fill="#ac3c2c"/>
+    <path d="M0 156L109 207 169 193 247 215 325 205 421 236 627 239 733 197 762 201 860 162V251H0" fill="#661e2c"/>
+    <rect y="245" width="860" height="155" fill="#902e2b"/>
+    {% for i in range(22) %}
+      <path d="M{{ (382+i*197)%860 }} {{ 250+i*7 }}h{{ 35+(i*23)%131 }}" stroke="#ed8244" stroke-width="2"/>
+      <path d="M{{ 503+(i*31)%85 }} {{ 250+i*7 }}h{{ 15+(i*29)%80 }}" stroke="#ffc960" stroke-width="4"/>
+    {% endfor %}
+    <g transform="translate({{ 932 if card.kind == 'ending' else 510 if card.kind == 'cover' else 455 + number * 45 }} 211)">
+      {% for i in range(5) %}<use href="#car" x="{{ -201*(i+1) }}"/>{% endfor %}
+      <path d="M-8 0H22Q40 0 53 42V60H-7Z" fill="#210f19"/>
+      <path d="M9 13h19l10 18H9z" fill="#ffdd78"/>
+      <path d="M48 38l250-60v79L48 45z" fill="url(#beam)"/>
+      <circle cx="49" cy="42" r="5" fill="#fffadf"/>
+    </g>
+    <path d="M0 280h860v25H0z" fill="#190e18"/>
+    {% for i in range(6) %}
+      <path d="M{{ i*156-36 }} 304h158v96h-16q-5-85-63-85t-63 85h-16z" fill="#190e18"/>
+    {% endfor %}
+    <g fill="none" stroke="#1a0f16" stroke-width="4">
+      <path d="M-60 20Q70 100 192 68T801 92L900 68M-60 40Q50 118 192 86Q480 159 801 110L900 81"/>
+      <path d="M157 68h70M162 86h60M766 92h70M771 110h60" stroke-width="8"/>
+      <path d="M192 53v259M801 76v235" stroke-width="12"/>
+    </g>
+  </svg>
+{% endmacro %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="46" height="46" viewBox="-24 -24 48 48" fill="currentColor">
+      <circle r="23"/>
+      {% for a in range(0,360,72) %}<circle transform="rotate({{ a }})" cy="-13" r="6" fill="#331420"/>{% endfor %}
+      <circle r="3" fill="#331420"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace("-", ".") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == 'body' %}<div class="shot">SCENE {{ "%02d"|format(number - 1) }}</div>{% endif %}
+    {% if card.kind == 'ending' %}{{ train() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'cover' %}{{ train() }}{% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == 'body' %}{{ train() }}{% endif %}
+  </article>
+</main>
+<footer>{{ 'THE END' if card.kind == 'ending' else '35 MM' }}　·　{{ "%02d / %02d"|format(number, total) }}</footer>
+{% endblock %}

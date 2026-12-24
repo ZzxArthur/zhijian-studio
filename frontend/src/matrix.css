@@ -1,0 +1,204 @@
+.ar-editor.is-douyin {
+  --platform: #292a36;
+  --tint: #efeff3;
+}
+.ar-editor.is-zhihu {
+  --platform: #2264bd;
+  --tint: #edf3fb;
+}
+.ar-editor.is-toutiao {
+  --platform: #bc3527;
+  --tint: #fceee9;
+}
+.ar-tabs .ar-tab-douyin svg {
+  background: #242633;
+  stroke: #fff;
+}
+.ar-tabs .ar-tab-zhihu svg {
+  background: #2473cc;
+  stroke: #fff;
+}
+.ar-tabs .ar-tab-toutiao svg {
+  background: #d24937;
+  stroke: #fff;
+}
+.ar-tabs {
+  gap: clamp(12px, 1.85cqw, 30px);
+}
+.mx-origin {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--muted-text);
+  font-size: 13px;
+  margin: -3px 0 16px;
+}
+.mx-origin > :first-child {
+  flex: none;
+  max-width: 45%;
+}
+.mx-origin > * {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mx-origin a:hover,
+.mx-grid figcaption :hover {
+  color: var(--accent);
+}
+.mx-fields .ar-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+}
+.mx-fields .ar-row > .ar-copy {
+  margin-left: auto;
+}
+.mx-fields .ar-checks,
+.mx-fields :is(.risk-panel, .risk-check) {
+  margin-block: 0;
+}
+.mx-fields .ar-prose {
+  margin: 0;
+}
+.mx-fields textarea,
+.mx-fields input {
+  width: 100%;
+  line-height: 1.85;
+  background-color: #fff;
+  padding: 11px 14px;
+  font-size: 15px;
+}
+.mx-fields .mx-lead {
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 600;
+}
+.mx-fields .mx-label {
+  font-size: 14px;
+  display: block;
+}
+.mx-label input {
+  margin-top: 7px;
+  color: #315776;
+}
+.mx-label small,
+.mx-gallery .muted,
+.mx-grid figcaption {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-text);
+}
+.mx-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.mx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 43%), 1fr));
+  gap: 16px;
+}
+.mx-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 9px;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border: 1px solid var(--line);
+}
+.mx-thumb:hover,
+.mx-thumb[aria-pressed='true'] {
+  outline: 2px solid var(--platform);
+  outline-offset: 2px;
+}
+.mx-thumb img {
+  width: 100%;
+  height: 100%;
+}
+.mx-thumb span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  background: #fffc;
+  width: 24px;
+  height: 24px;
+  border-radius: 100%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px #0003;
+}
+.mx-thumb[aria-pressed='true'] span {
+  background: var(--platform);
+  color: white;
+  font-weight: 650;
+}
+.mx-grid figcaption {
+  margin-top: 8px;
+}
+.mx-grid figcaption a {
+  padding: 4px;
+}
+@container review (max-width: 880px) {
+  .ar-bar .ar-reuse span {
+    display: none;
+  }
+  .ar-bar,
+  .ar-tabs {
+    gap: 10px;
+  }
+  .ar-tabs button {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .ar-tabs button svg {
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+  }
+}
+@container review (max-width: 645px) {
+  .ar-tabs {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 9px;
+  }
+  .ar-tabs button {
+    justify-content: center;
+    padding: 7px 0;
+  }
+  .ar-bar {
+    gap: 6px;
+  }
+  .ar-bar :is(.ar-reuse, .ar-expand) {
+    margin-bottom: 0;
+  }
+  .ar-editor .mx-footer .btn {
+    flex: 1 0 42%;
+    padding-inline: 6px;
+  }
+}
+@container review (max-width: 478px) {
+  .ar-tabs button {
+    font-size: 13px;
+  }
+  .ar-tabs i {
+    right: -4px;
+    top: 3px;
+  }
+  .mx-pin {
+    gap: 6px;
+  }
+}
+@container review (max-width: 320px) {
+  .ar-tabs button {
+    font-size: 12px;
+  }
+  .ar-tabs {
+    gap: 2px;
+  }
+}

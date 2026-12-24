@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 116px; --text: 55px; --cream: #ffefce; --navy: #153c4d;
+    --sky: #ffebc5; --cloud: #ffc28e; --sun: #ef5b36; --ridge: #bc5b48;
+    --sea: #278388; --foam: #a2d6c4; --shine: #ffd08a;
+    padding: 70px 82px 0; gap: 25px; background: var(--sky); color: var(--navy);
+  }
+  .grain { position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; opacity: .28; }
+  strong { display: flex; gap: 22px; align-items: center; font-size: 35px; }
+  time, .count { font: 500 33px Georgia, "Liberation Serif", serif; letter-spacing: .075em; }
+  article { text-align: center; font-family: var(--serif); }
+  h1 { line-height: 1.29; font-weight: 900; -webkit-text-stroke: .018em; }
+  p { font-weight: 600; margin-top: 45px; line-height: 1.58; }
+  footer { position: relative; margin: 0 -82px; }
+  .count { position: absolute; right: 82px; bottom: 50px; color: var(--cream); }
+  .body { --title: 95px; --text: 62px; --sky: #fdf2d6; }
+  .body article { text-align: left; }
+  .body h1 { color: #a43826; text-wrap: wrap; }
+  .body p { font-family: var(--sans); font-weight: 500; line-height: 1.68; text-wrap: pretty; margin-top: 0; }
+  .wind { width: 100%; height: 90px; margin: 30px 0 40px; }
+  .ending {
+    --title: 66px; --text: 85px; --sky: #193953; --navy: #0c2336;
+    --ridge: #406275; --sea: #235467; --cloud: #325570; --sun: #ffe0a2;
+    --foam: #6cabb2; --shine: #f9b071; color: var(--cream);
+  }
+  .ending h1 { color: var(--sun); letter-spacing: .03em; }
+  .ending p { line-height: 1.45; font-weight: 800; }
+{% endblock %}
+{% set night = card.kind == 'ending' %}
+{% block page %}
+<svg class="grain" width="1080" height="1440">
+  <pattern id="grain" width="172" height="172" patternUnits="userSpaceOnUse">
+    <filter id="speckle"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="172" height="172" filter="url(#speckle)"/>
+  </pattern>
+  <rect width="100%" height="100%" fill="url(#grain)"/>
+  <defs>
+    <path id="gull" d="M0 0Q35-13 61 11Q81-20 126-20Q81-11 64 24Q37-1 0 0Z"/>
+  </defs>
+</svg>
+<header>
+  <strong>
+    <svg width="76" height="62" viewBox="0 0 76 62">
+      <path d="M11 31A27 27 0 0 1 65 31Z" fill="var(--sun)"/>
+      <path d="M0 39H76M8 48H68M22 57H54" stroke="currentColor" stroke-width="4"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace("-", " · ") }}</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'body' %}
+    <svg class="wind" viewBox="0 0 916 90" fill="var(--sea)">
+      <path d="M0 48L562 45L655 49L511 51L0 52ZM140 65L430 61H497Z"/>
+      <use href="#gull" transform="translate(696 31) rotate(4)"/>
+      <use href="#gull" transform="translate(829 63) scale(.66) rotate(-8)"/>
+    </svg>
+    {% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>
+  {% set top = 370 if card.kind == "body" else (110 if night else 0) %}
+  <svg width="1080" height="{{ 638 - top }}" viewBox="0 {{ top }} 1080 {{ 638 - top }}">
+    {% if card.kind != "body" %}
+    {% if night %}
+      {% for x,y,s in [(111,218,1), (403,262,0.7), (562,164,0.8), (951,193,1.2), (498,226,0.4), (311,148,0.5), (813,186,0.4), (696,237,0.6), (189,159,0.6)] %}
+        <path d="M0-15L2-3L11 0L2 2L0 15L-2 2L-11 0L-2-3Z" transform="translate({{ x }} {{ y }}) scale({{ s }})" fill="var(--cream)"/>
+      {% endfor %}
+      <circle cx="274" cy="248" r="65" fill="var(--sun)"/>
+    {% else %}
+      <circle cx="657" cy="218" r="195" fill="var(--sun)"/>
+      <g fill="var(--navy)">
+        <use href="#gull" transform="translate(162 87) rotate(-9)"/>
+        <use href="#gull" transform="translate(275 128) rotate(12) scale(.71)"/>
+        <use href="#gull" transform="translate(376 59) scale(.48)"/>
+      </g>
+    {% endif %}
+    <path fill="var(--cloud)" d="M0 176H88L147 185H284L418 190H169L64 195H0Z
+      M1080 128H930L911 132H816L707 135L758 139H1080Z
+      M1080 156H913L836 160H1080Z M0 230H268L331 238L531 244L422 248H0Z
+      M368 215H573L620 219H454Z M590 280L789 272H1080V282Z"/>
+    <path fill="var(--ridge)" d="M0 299L122 244L187 263L216 262L288 291L367 308L428 306L528 335L630 345
+      L707 314L748 317L838 294L890 258L926 252L962 231L994 232L1080 193V364H0Z"/>
+    <path fill="var(--navy)" d="M0 231L90 259L112 281L159 286L207 308L244 318L297 317L328 332L426 347L508 355H0Z
+      M1080 274L988 291L963 310L906 318L872 341L789 353H1080Z"/>
+    {% endif %}
+    <path fill="var(--sea)" d="M0 354H1080V638H0Z"/>
+    <g transform="{{ 'translate(-381 0)' if night }}">
+      {% for i in range(14) %}
+        {% set w = 162 - i * 7 + i * 17 % 31 %}
+        <path d="M{{ 642 - w + i * 23 % 41 }} {{ 356 + i * 15 }}l{{ w * 2 }} -1l-39 4 18 4h-{{ w * 2 - 33 }}l45 -4Z"
+              fill="{{ 'var(--shine)' if i % 3 else 'var(--sun)' }}"/>
+      {% endfor %}
+    </g>
+    <g fill="var(--foam)">
+      {% for i in range(32) %}
+        <path d="M{{ i * 299 % 1139 - 95 }} {{ 359 + i * 47 % 201 }}l{{ 35 + i * 29 % 96 }} -4l47 2l-29 3Z"/>
+      {% endfor %}
+    </g>
+    {% if card.kind != 'body' %}
+    <g transform="translate({{ 724 if night else 260 }} 434)">
+      <path d="M-95-13Q-24-6 92-21L66 7H-74Z" fill="var(--navy)"/>
+      <path d="M-10-18V-174" stroke="var(--navy)" stroke-width="5"/>
+      <path d="M-4-164Q23-81 78-32L-4-23ZM-18-138Q-35-82-79-26L-18-23Z" fill="var(--cream)"/>
+      <path d="M-15-172L-58-164L-15-157Z" fill="{{ 'var(--shine)' if night else 'var(--sun)' }}"/>
+      <path d="M-94 13H86L55 17H-72ZM-37 23H59L-8 29Z" fill="var(--navy)"/>
+    </g>
+    {% else %}
+      <path fill="var(--sky)" d="M0 357H1080V422Q852 376 565 421T0 416Z"/>
+    {% endif %}
+    <path d="M0 472Q156 522 390 508T817 487Q935 484 1080 450V638H0Z" fill="var(--navy)"/>
+    <path d="M0 464Q148 525 454 495Q361 517 201 511L246 516Q97 516 0 491Z
+        M556 519Q725 496 825 500Q952 499 1080 466V475Q967 509 873 506L938 509Q794 504 556 519Z
+        M46 546Q191 570 408 551Q228 577 46 546ZM416 576Q547 545 731 560Q564 554 416 576Z"
+        fill="var(--foam)"/>
+  </svg>
+  <span class="count">{{ "%02d / %02d"|format(number, total) }}</span>
+</footer>
+{% endblock %}

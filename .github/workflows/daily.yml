@@ -1,0 +1,132 @@
+name: 每日图文审稿
+
+"on":
+  schedule:
+    - cron: "17 23 * * *" # UTC，上海时间次日 07:17
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [auto, hot, nostalgia, hybrid, spark]
+        default: auto
+        description: 选题模式
+      topic:
+        type: string
+        description: 今日选题（留空读取配置）
+        required: false
+      dry_run:
+        type: boolean
+        default: true
+        description: 只保存审稿包，不发邮件
+      mock_llm:
+        type: boolean
+        default: true
+        description: 使用模拟稿，无需模型密钥
+      live_sources:
+        type: boolean
+        default: false
+        description: 模拟稿也采集在线信息
+
+# 本地和云端各自维护一份数据库。云端状态单独保存在 pipeline-state 分支。
+permissions:
+  contents: write
+concurrency:
+  group: daily-editorial
+  cancel-in-progress: false
+
+jobs:
+  publish-draft:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DAILY_RUN == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: "0"
+      PERSIST: ${{ github.event.repository.private || vars.PERSIST_PUBLIC_STATE == 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+      - name: 安装锁定依赖、Chromium 和中文字体
+        run: |
+          uv sync --locked --python 3.12
+          .venv/bin/playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: 恢复上次成功投递的数据库
+        if: env.PERSIST == 'true'
+        run: |
+          remote=$(git ls-remote --heads origin refs/heads/pipeline-state)
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin refs/heads/pipeline-state:refs/remotes/origin/pipeline-state
+            mkdir -p data
+            git show origin/pipeline-state:vault.db > data/vault.db
+          fi
+
+      - name: 初始化和增量导入
+        run: |
+          shopt -s nullglob nocaseglob
+          files=(data/imports/*.{md,markdown,csv,json})
+          if (( ${#files[@]} )); then
+            pipeline init --no-seed
+            for file in "${files[@]}"; do pipeline vault import "$file"; done
+          else
+            pipeline init
+          fi
+
+      - name: 生成审稿包并按参数投递
+        env:
+          MODE: ${{ inputs.mode || 'auto' }}
+          TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MOCK: ${{ inputs.mock_llm }}
+          LIVE: ${{ inputs.live_sources }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_JSON_MODE: ${{ vars.LLM_JSON_MODE || 'on' }}
+          MAIL_PROVIDER: ${{ vars.MAIL_PROVIDER || 'smtp' }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.qq.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_SECURITY: ${{ vars.SMTP_SECURITY || 'ssl' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+        run: |
+          args=(--mode "$MODE" --topic "$TOPIC")
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          if [[ "$MOCK" == true ]]; then args+=(--mock-llm); fi
+          if [[ "$LIVE" == true ]]; then args+=(--live-sources); fi
+          pipeline run "${args[@]}"
+
+      - name: 仅在正式投递成功后保存状态
+        if: env.PERSIST == 'true' && !inputs.dry_run && !inputs.mock_llm
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/pipeline-state; then
+            parent=(-p origin/pipeline-state)
+          fi
+          blob=$(git hash-object -w data/vault.db)
+          tree=$(printf '100644 blob %s\tvault.db\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Save editorial history $GITHUB_RUN_ID")
+          git push origin "$commit:refs/heads/pipeline-state"
+
+      - name: 保存审稿包（含发送失败时的已生成稿件）
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/
+          retention-days: 7
+          if-no-files-found: ignore

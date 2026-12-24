@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "纸间同步助手",
+  "version": "1.2.0",
+  "description": "手动收录小红书、抖音、知乎和公众号可见内容到本机爆款学习库。保留热点雷达与创作页填表，发布需人工确认。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://creator.xiaohongshu.com/*",
+    "https://www.xiaohongshu.com/*",
+    "https://xiaohongshu.com/*",
+    "https://www.douyin.com/*",
+    "https://douyin.com/*",
+    "https://www.zhihu.com/*",
+    "https://zhihu.com/*",
+    "https://zhuanlan.zhihu.com/p/*",
+    "https://mp.weixin.qq.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "纸间同步助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8000/*",
+        "http://localhost:8000/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://creator.xiaohongshu.com/*"
+      ],
+      "js": [
+        "adapters/common.js",
+        "adapters/xhs.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://mp.weixin.qq.com/*"
+      ],
+      "exclude_matches": ["https://mp.weixin.qq.com/s/*", "https://mp.weixin.qq.com/s?*"],
+      "js": [
+        "adapters/common.js",
+        "adapters/wechat.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/*",
+        "https://xiaohongshu.com/*",
+        "https://www.douyin.com/*",
+        "https://douyin.com/*",
+        "https://www.zhihu.com/*",
+        "https://zhihu.com/*",
+        "https://zhuanlan.zhihu.com/p/*",
+        "https://mp.weixin.qq.com/s/*",
+        "https://mp.weixin.qq.com/s?*"
+      ],
+      "js": ["collectors/clipper.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

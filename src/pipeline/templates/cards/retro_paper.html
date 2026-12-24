@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 116px; --text: 53px; --ink: #153e35; --red: #a43828; --paper: #f3e7c8;
+    padding: 76px 86px 68px; background: var(--paper); color: var(--ink);
+    font-family: var(--serif);
+  }
+  body::before {
+    content: ""; position: absolute; inset: 34px; pointer-events: none;
+    border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -12px;
+  }
+  .grain { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .26; }
+  header { font-size: 34px; border-bottom: 8px double; padding-bottom: 20px; }
+  header strong { font-size: 41px; letter-spacing: .08em; }
+  article { text-align: center; }
+  h1 { font-weight: 700; letter-spacing: .015em; line-height: 1.26; }
+  p { font-weight: 600; }
+  .tape { width: 100%; height: 410px; margin: 38px 0; }
+  footer { font-size: 32px; border-top: 3px solid; padding-top: 18px; }
+  .side { font: bold 30px/1 "Liberation Sans", Arial, sans-serif; color: var(--red); }
+  .body { --title: 98px; --text: 65px; }
+  .body h1, .ending h1 { color: var(--red); }
+  .body p { text-align: justify; text-wrap: wrap; line-height: 1.72; }
+  .body .divider { height: 68px; margin: 58px auto; width: 100%; }
+  .ending { --title: 68px; --text: 83px; }
+  .ending p { font-weight: 700; margin-top: 38px; }
+  .ending .tape { height: 255px; margin: 64px 0 0; }
+{% endblock %}
+{% macro cassette(side) %}
+  <svg class="tape" viewBox="0 0 800 432" fill="#153e35">
+    <defs>
+      <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+        <rect width="3" height="7"/>
+      </pattern>
+      <g id="reel">
+        <circle r="63" fill="#153e35"/>
+        <circle r="48" fill="none" stroke="#f3e7c8" stroke-width="3"/>
+        <circle r="40" fill="#f3e7c8"/>
+        {% for angle in range(0, 360, 60) %}
+        <rect x="-7" y="-41" width="14" height="14" transform="rotate({{ angle }})"/>
+        {% endfor %}
+      </g>
+      <g id="screw">
+        <circle r="10" fill="#f3e7c8"/>
+        <path d="M-5 0h10M0-5v10" stroke="#153e35" stroke-width="3"/>
+      </g>
+    </defs>
+    <g transform="translate(96 36) rotate(-4 304 178)">
+      <rect x="10" y="12" width="608" height="360" rx="20" fill="url(#stripes)"/>
+      <rect width="608" height="360" rx="20"/>
+      <rect x="23" y="22" width="562" height="257" rx="16" fill="#f3e7c8"/>
+      <path d="M23 114h562v75H23zM23 195h562v12H23zM23 213h562v6H23z" fill="#a43828"/>
+      <rect x="46" y="40" width="51" height="51" rx="4"/>
+      <text x="71" y="80" fill="#f3e7c8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="39">{{ side }}</text>
+      <path d="M115 59h440M115 88h440" stroke="#153e35" stroke-width="2"/>
+      <rect x="84" y="99" width="440" height="136" rx="68" stroke="#f3e7c8" stroke-width="6"/>
+      <use href="#reel" x="152" y="167"/>
+      <use href="#reel" x="456" y="167"/>
+      <rect x="231" y="134" width="146" height="66" rx="10" fill="#f3e7c8"/>
+      <path d="M231 139q29 29 0 56M377 139q-49 29 0 56"/>
+      <path d="M261 167h86" stroke="#153e35" stroke-width="11" stroke-dasharray="3 7"/>
+      <path d="M124 351l16-55h328l16 55z" stroke="#f3e7c8" stroke-width="3"/>
+      {% for x in (173, 232, 376, 435) %}
+        <circle cx="{{ x }}" cy="{{ 324 if x in (232, 376) else 333 }}" r="10" fill="#f3e7c8"/>
+      {% endfor %}
+      {% for x, y in [(18,18), (590,18), (18,342), (590,342), (304,308)] %}
+        <use href="#screw" x="{{ x }}" y="{{ y }}"/>
+      {% endfor %}
+      <text x="559" y="260" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="bold">C60</text>
+      <path d="M46 250h54m5 0h11m6 0h11" stroke="#153e35" stroke-width="7"/>
+    </g>
+  </svg>
+{% endmacro %}
+{% block page %}
+<svg width="1080" height="1440" class="grain">
+  <pattern id="paper" width="108" height="108" patternUnits="userSpaceOnUse">
+    <filter id="pulp" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="108" height="108" filter="url(#pulp)"/>
+  </pattern>
+  <rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>
+<header>
+  <strong>{{ brand }}</strong>
+  <time>{{ day[:4] }} 年 {{ day[5:7] }} 月 {{ day[8:] }} 日</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == "cover" %}
+      {{ cassette("A") }}
+    {% elif card.kind == "body" %}
+      <svg class="divider" viewBox="0 0 860 74">
+        <path d="M0 37h287M573 37h287" stroke="#153e35" stroke-width="2"/>
+        {% for height in [9, 17, 25, 12, 39, 55, 34, 17, 42, 69, 36, 51, 29, 15, 40, 30, 23, 11, 7] %}
+          <rect x="{{ 310 + 13 * loop.index0 }}" y="{{ (74 - height) / 2 }}" width="6" height="{{ height }}" rx="3" fill="#a43828"/>
+        {% endfor %}
+      </svg>
+    {% endif %}
+    <p>{{ card.body }}</p>
+    {% if card.kind == "ending" %}{{ cassette("B") }}{% endif %}
+  </article>
+</main>
+<footer>
+  <span class="side">{{ "B" if number > total / 2 else "A" }} 面</span>
+  <span>第 {{ number }} 页　共 {{ total }} 页</span>
+</footer>
+{% endblock %}

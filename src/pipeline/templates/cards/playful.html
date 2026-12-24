@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 125px; --text: 55px; --ink: #281843; --violet: #b697ff;
+    padding: 68px 82px; color: var(--ink); background: #ffde63;
+  }
+  header { font-size: 35px; }
+  header strong { padding: 10px 28px; border: 5px solid; border-radius: 48px; }
+  time { font: 700 36px "Liberation Sans", Arial, sans-serif; }
+  article { text-align: center; }
+  h1 { font-weight: 900; -webkit-text-stroke: .02em; }
+  .friend { height: 396px; width: 100%; margin: 42px 0 0; }
+  p {
+    position: relative; font-weight: 600; line-height: 1.5;
+    background: #fffcf2; border: 7px solid; padding: 44px 48px; border-radius: 70px;
+    margin-top: 56px; box-shadow: 0 12px var(--ink);
+  }
+  p::after {
+    content: ""; position: absolute; top: 100%; left: calc(50% - 55px);
+    width: 70px; height: 46px; background: inherit; transform: skew(-31deg);
+    border: 7px solid; border-top: none; border-radius: 0 0 14px 85%;
+    box-shadow: 0 12px var(--ink);
+  }
+  footer { justify-content: center; gap: 16px; }
+  footer span { width: 21px; height: 21px; border-radius: 100px; border: 4px solid; }
+  footer .current { background: var(--ink); width: 64px; }
+  .body { --title: 90px; --text: 63px; background: {{ "#ffc2ce" if number % 2 else "#a9eadb" }}; }
+  .body p { text-align: left; }
+  .body .friend { height: 248px; }
+  .ending { background: var(--violet); --title: 88px; --text: 77px; }
+  .ending p { margin-top: 40px; }
+  .ending article { display: flex; flex-direction: column; }
+  .ending .friend { height: 326px; order: -1; margin: 0 0 42px; }
+  .ending p::after { display: none; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>{{ brand }}</strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    <p>{{ card.body }}</p>
+    <svg class="friend" viewBox="0 0 860 422" fill="none" stroke="#281843" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="{{ 'translate(860 0) scale(-1 1)' if number % 2 == 0 }}">
+        <ellipse fill="#281843" stroke="none" cx="435" cy="382" rx="246" ry="21"/>
+        <path d="M359 281q12 65-14 89h-55m208-89q-12 65 14 89h55" stroke-width="17"/>
+        <path d="M259 207q-92-12-90-79M587 202q77 6 122-71" stroke-width="14"/>
+        <g fill="#fffcf2">
+          <path d="M155 153Q79 138 99 107q8-11 38 1-36-55-15-62 19-5 37 44-5-68 18-61 18 4 11 58 25-36 40-17 18 26-34 76z"/>
+          <path d="M675 134q-18-73 4-71 15 0 21 35 22-59 44-43 12 10-17 52 54-36 64-13 8 18-43 34 52-7 48 17-5 24-97 18z"/>
+        </g>
+        <path d="M257 298C185 277 199 203 257 173 222 91 323 41 382 98 412 9 541 32 536 114 606 73 672 170 599 209 700 274 583 352 527 310 497 366 410 371 374 317 315 362 270 337 257 298Z"
+              fill="{{ '#ffde63' if card.kind == 'ending' else '#b697ff' }}"/>
+        {% if card.kind == "ending" %}
+          <path d="M340 198q22-54 50-6M464 190q20-49 46-5" stroke-width="16"/>
+        {% else %}
+          <ellipse cx="362" cy="182" rx="13" ry="26" fill="#281843" stroke="none"/>
+          <ellipse cx="482" cy="174" rx="13" ry="26" fill="#281843" stroke="none"/>
+        {% endif %}
+        <path d="M369 232q62 94 123-7Z" fill="#ff8e92"/>
+        <g stroke="#ff6c5a" stroke-width="16">
+          <path d="M307 228l14-7M523 213l15-7"/>
+        </g>
+        <g fill="#fffcf2" stroke-width="7">
+          <path d="M143 239q0 47-44 53 44 0 44 44 0-44 44-49-44 0-44-48Z"/>
+          <path d="M737 212q0 62-54 68 54 0 54 60 0-59 53-65-53 0-53-63Z"/>
+        </g>
+      </g>
+    </svg>
+  </article>
+</main>
+<footer>
+  {% for index in range(1, total + 1) %}
+    <span class="{{ 'current' if index == number }}"></span>
+  {% endfor %}
+</footer>
+{% endblock %}

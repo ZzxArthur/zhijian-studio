@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    background: #141517;
+    color: #f4f2ec;
+    padding: 0;
+    display: grid;
+    grid-template-rows: 740px minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .top-shot {
+    position: relative;
+    width: 100%;
+    height: 740px;
+    overflow: hidden;
+    background: #1e2024;
+  }
+  .top-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06);
+  }
+  .top-shot::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;
+    background: linear-gradient(180deg, transparent, #141517);
+  }
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 38px 60px;
+    font: 600 23px/1.2 var(--sans);
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.12em;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);
+  }
+  .pill {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(20, 21, 23, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  main {
+    padding: 28px 72px 16px;
+    align-items: center;
+  }
+  article {
+    --title: 60px;
+    --text: 35px;
+  }
+  body.body article, body.ending article {
+    --title: 52px;
+    --text: 34px;
+  }
+  .accent-line {
+    width: 68px;
+    height: 6px;
+    border-radius: 3px;
+    background: #e06a44;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 24px;
+    letter-spacing: 0.01em;
+  }
+  p {
+    color: rgba(244, 242, 236, 0.78);
+    line-height: 1.62;
+  }
+  footer {
+    padding: 22px 72px 44px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font: 500 22px/1 var(--sans);
+    color: rgba(244, 242, 236, 0.48);
+    letter-spacing: 0.12em;
+  }
+{% endblock %}
+{% block page %}
+  <div class="top-shot">
+    <header>
+      <b class="pill">{{ brand }}</b>
+      <time>{{ day }}</time>
+    </header>
+    <img src="{{ photo_uri }}" alt="">
+  </div>
+  <main>
+    <article>
+      <div class="accent-line"></div>
+      <h1>{{ card.title }}</h1>
+      {% if card.body %}<p>{{ card.body }}</p>{% endif %}
+    </article>
+  </main>
+  <footer>
+    <span>STREET JOURNAL</span>
+    <span>{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+  </footer>
+{% endblock %}

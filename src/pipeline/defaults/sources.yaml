@@ -1,0 +1,84 @@
+# 仅对有可识别发布日期的条目应用时间窗口。无日期的热榜只按历史去重。
+max_age_days: 3
+limit_per_source: 10
+timeout_seconds: 10
+extract_text: false  # 开启会逐条访问原文，仅在站点允许时使用
+sources:
+  - kind: dailyhot
+    name: V2EX今日最热
+    url: https://www.v2ex.com/api/topics/hot.json
+  - kind: rss
+    name: 豆瓣最受欢迎书评
+    url: https://www.douban.com/feed/review/book
+  - kind: rss
+    name: 豆瓣最受欢迎影评
+    url: https://www.douban.com/feed/review/movie
+  - kind: rss
+    name: 机核
+    url: https://www.gcores.com/rss
+  - kind: rss  # 同时支持 Atom
+    name: 少数派
+    url: https://sspai.com/feed
+  - kind: rss
+    name: 爱范儿
+    url: https://www.ifanr.com/feed
+  - kind: rss
+    name: IT之家
+    url: https://www.ithome.com/rss/
+    enabled: false
+  - kind: dailyhot
+    name: 知乎热榜
+    url: http://127.0.0.1:6688/zhihu  # 改为自己的 DailyHotApi 地址
+    enabled: false
+  - kind: dailyhot
+    name: 微博热搜
+    url: http://127.0.0.1:6688/weibo  # 改为自己的 DailyHotApi 地址
+    enabled: false
+  - kind: dailyhot
+    name: 抖音热点
+    platform: douyin
+    url: http://127.0.0.1:6688/douyin
+    enabled: false
+  - kind: dailyhot
+    name: 百度热搜
+    platform: baidu
+    url: https://60s.7se.cn/v2/baidu  # 60s 公共实例
+    enabled: false
+  - kind: dailyhot
+    name: 今日头条
+    platform: toutiao
+    url: http://127.0.0.1:6688/toutiao
+    enabled: false
+  - kind: dailyhot
+    name: 百度贴吧
+    platform: tieba
+    url: http://127.0.0.1:6688/tieba
+    enabled: false
+  - kind: dailyhot
+    name: 豆瓣讨论精选
+    platform: douban
+    url: http://127.0.0.1:6688/douban-group
+    enabled: false
+  - kind: dailyhot
+    name: B站热门
+    platform: bilibili
+    url: http://127.0.0.1:6688/bilibili
+    enabled: false
+  - kind: rss
+    name: 公众号 WeWe-RSS
+    platform: wechat
+    url: http://127.0.0.1:4000/feeds/all.atom  # 改为自己的 WeWe-RSS 订阅地址
+    enabled: false
+  # 以下源可在热点雷达单独勾选。enabled 只决定默认勾选与 CLI 自动采集。
+  - kind: reddit
+    name: r/AskReddit
+    url: https://www.reddit.com/r/AskReddit/top.json?t=day&limit=10
+    enabled: false
+  - kind: reddit
+    name: r/Showerthoughts
+    url: https://www.reddit.com/r/Showerthoughts/top.json?t=day&limit=10
+    enabled: false
+  - kind: reddit
+    name: r/todayilearned
+    url: https://www.reddit.com/r/todayilearned/top.json?t=day&limit=10
+    enabled: false

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 116px; --text: 54px; --base: #113ba6; --mark: #ffe158; --ink: #f4fcff;
+    --line: #bbdeff; --grid: rgba(184,216,255,.11);
+    padding: 71px 80px; gap: 28px; color: var(--ink); background-color: var(--base);
+    background-image: linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+                      linear-gradient(var(--grid) 1px,transparent 1px),
+                      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+                      linear-gradient(var(--grid) 1px,transparent 1px);
+    background-size: 24px 24px,24px 24px,120px 120px,120px 120px;
+  }
+  header, footer { border: 2px solid var(--line); padding: 14px 24px; font-weight: 600; }
+  header strong { display: flex; gap: 16px; align-items: center; }
+  time, footer span { font: 700 32px "Liberation Mono", monospace; }
+  time { padding: 4px 0 4px 29px; border-left: 2px solid var(--line); }
+  article { text-align: center; }
+  h1 { line-height: 1.18; font-weight: 900; -webkit-text-stroke: .016em; }
+  p { font-weight: 500; line-height: 1.55; }
+  .machine { width: 100%; height: 467px; margin: 36px 0 34px; }
+  footer { gap: 34px; }
+  .ruler {
+    height: 32px; flex: 1; border-bottom: 2px solid;
+    background: repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 25px) left bottom / 100% 14px no-repeat,
+                repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 100px);
+  }
+  footer span { color: var(--mark); }
+  .body { --title: 96px; --text: 64px; }
+  .body h1 { color: var(--mark); }
+  .body article { text-align: left; }
+  .body p { text-wrap: pretty; }
+  .detail { margin: 37px 0; height: 210px; width: 100%; }
+  .ending {
+    --title: 74px; --text: 88px; --base: #f0f7ff; --ink: #0b3699; --line: #4872c2;
+    --grid: rgba(48,121,205,.12); --mark: #164fce;
+  }
+  .ending .detail { height: 286px; margin: 0 0 50px; }
+  .ending h1 { display: inline; background: #ffe158; box-decoration-break: clone; }
+  .ending p { font-weight: 800; margin-top: 46px; line-height: 1.38; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="57" height="54" viewBox="0 0 60 55" fill="none" stroke-width="3.5">
+      <path d="M29 2L56 15V41L29 53L3 41V15Z" stroke="currentColor"/>
+      <path d="M3 15L29 28L56 15M29 28V53" stroke="var(--mark)"/>
+    </svg>
+    {{ brand }}
+  </strong>
+  <time>{{ day|replace('-', '.') }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind != 'ending' %}<h1>{{ card.title }}</h1>{% endif %}
+    {% if card.kind == 'cover' %}
+    <svg class="machine" viewBox="0 0 960 488" fill="none" stroke="var(--ink)" stroke-width="3">
+      <defs>
+        <g id="wheel">
+          <circle r="153" stroke-width="6"/>
+          <circle r="143"/>
+          <circle r="137" stroke="var(--line)" stroke-width="1.7"/>
+          {% for angle in range(0,360,15) %}
+          <path d="M-3-10L28-134M3-10L-28-134" transform="rotate({{ angle }})" stroke-width="1.4" stroke="var(--line)"/>
+          {% endfor %}
+          <circle r="17" fill="var(--base)"/>
+          <circle r="8"/>
+          <path d="M0-142V-130" stroke-width="5"/>
+        </g>
+        <path id="frame" d="M225 289L336 102L617 102L416 308L225 289M416 308L318 59M598 35L645 174Q686 288 735 289"/>
+        <marker id="arrow" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="9" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L16 5L0 10L4 5Z" stroke="none" fill="var(--mark)"/>
+        </marker>
+      </defs>
+      <g stroke="var(--line)" stroke-width="1.5">
+        <path d="M37 289H928M225 91V483M735 91V483M37 441H922M291 479L497 479M50 103H905" stroke-dasharray="20 6 4 6"/>
+        <circle cx="416" cy="308" r="78" stroke-dasharray="5 7"/>
+        <path d="M279 58H32V442H66M420 306L466 431M594 30L702 327M308 20L466 431" stroke-dasharray="7 5"/>
+      </g>
+      <g stroke="var(--mark)" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+        <path d="M32 60V439"/>
+        <path d="M225 472H735"/>
+        <path d="M361 59H585"/>
+      </g>
+      <use href="#wheel" x="225" y="289"/>
+      <use href="#wheel" x="735" y="289"/>
+      <use href="#frame" stroke-width="15" stroke-linejoin="round"/>
+      <use href="#frame" stroke="var(--base)" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M614 93L640 163M335 102L414 304" stroke-width="20"/>
+      <path d="M614 93L640 163M335 102L414 304" stroke-width="13" stroke="var(--base)"/>
+      <g fill="var(--base)">
+        <path d="M597 39L666 31C741 23 740 117 675 110H655V99H680C727 100 722 34 668 42L599 51Z"/>
+        <path d="M275 27C300 23 317 34 366 34Q390 35 386 47L351 53L327 65L280 53Z"/>
+        <path d="M285 49L317 73L345 54M306 63H332"/>
+        <path d="M320 94L348 85M604 98L630 90M624 160L652 149" stroke-width="6"/>
+        <circle cx="225" cy="289" r="22"/>
+        <circle cx="225" cy="289" r="12"/>
+        <circle cx="416" cy="308" r="53"/>
+        <circle cx="416" cy="308" r="46" stroke-width="5" stroke-dasharray="4 6"/>
+        <circle cx="416" cy="308" r="37"/>
+        <circle cx="416" cy="308" r="13"/>
+      </g>
+      <g stroke="var(--mark)">
+        <path d="M225 267L416 255A53 53 0 0 1 416 361L225 311A22 22 0 0 1 225 267Z" stroke-width="5"/>
+        <path d="M368 250L464 366" stroke-width="7"/>
+        <path d="M344 244H392V254H344ZM440 362H488V372H440Z" fill="var(--mark)"/>
+        <path d="M668 41L704 10H872M768 177L835 110H931M478 282L540 220H585"/>
+        <circle cx="668" cy="41" r="6" fill="var(--mark)"/>
+        <circle cx="768" cy="177" r="6" fill="var(--mark)"/>
+        <circle cx="478" cy="282" r="6" fill="var(--mark)"/>
+      </g>
+    </svg>
+    {% else %}
+    <svg class="detail" viewBox="0 0 920 280" fill="none" stroke="var(--ink)" stroke-width="3">
+      <defs>
+        <g id="sprocket">
+          <circle r="95" stroke-width="19" stroke-dasharray="17.42 19.89"/>
+          <circle r="88" fill="var(--base)" stroke-width="5"/>
+          <circle r="75"/>
+          {% for i in range(6) %}
+            <circle cy="-49" r="16" transform="rotate({{ i*60 }})"/>
+          {% endfor %}
+          <circle r="24" stroke="var(--mark)" stroke-width="5"/>
+          <path d="M0-36V36M-36 0H36"/>
+        </g>
+      </defs>
+      <path d="M0 140H920M435 3V277" stroke-dasharray="27 8 4 8" stroke="var(--line)"/>
+      <g transform="translate(435 140)">
+        <circle r="130" stroke="var(--line)" stroke-dasharray="4 10"/>
+        <use href="#sprocket" transform="rotate({{ number * 18 }})"/>
+      </g>
+      <use href="#sprocket" transform="translate(586 75) rotate(18) scale(.68)"/>
+      <path d="M0 71H245L330 156M563 194L625 238H920" stroke="var(--mark)" stroke-width="4"/>
+      <path d="M0 60V82M920 225V250" stroke="var(--mark)" stroke-width="5"/>
+    </svg>
+    {% if card.kind == 'ending' %}<h1>{{ card.title }}</h1>{% endif %}
+    {% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer><div class="ruler"></div><span>{{ '%02d / %02d'|format(number, total) }}</span></footer>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 110px; --text: 55px; --red: #ac3924;
+    padding: 76px 0 60px; font-family: var(--serif); color: #153738;
+    background: linear-gradient(#efeddf, #fffcf0 32%, #f8f6e8 75%, #e4e7dc);
+  }
+  .fibres { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .2; }
+  header, footer { font-size: 30px; letter-spacing: .1em; }
+  header strong { display: flex; gap: 22px; align-items: center; font-size: 35px; }
+  .seal {
+    font: 700 27px/1.02 var(--serif); color: #fff5df; background: var(--red);
+    border: 3px solid #faf3e3; outline: 3px solid var(--red);
+    padding: 4px; border-radius: 5px; transform: rotate(-4deg);
+  }
+  article { text-align: center; }
+  header, footer, h1, p { margin-inline: 94px; }
+  h1 { font-weight: 700; letter-spacing: .045em; line-height: 1.35; }
+  p { margin-top: 46px; line-height: 1.65; }
+  .scroll { width: 1080px; height: 450px; margin: 58px 0 0; }
+  footer { justify-content: center; gap: 30px; color: #355b59; }
+  footer::before, footer::after { content: ""; background: #7e9690; width: 112px; height: 1px; }
+  .body { --title: 88px; --text: 61px; }
+  .body article { text-align: left; }
+  .body h1::after { content: ""; display: block; width: 102px; height: 6px; margin-top: 36px; background: var(--red); }
+  .body p { text-wrap: wrap; text-align: justify; }
+  .body .scroll { height: 346px; margin: 0 0 54px; transform: scaleX(-1); }
+  .ending { --title: 65px; --text: 79px; }
+  .ending h1 { color: var(--red); }
+  .ending p { font-weight: 700; line-height: 1.48; }
+  .ending .scroll {
+    width: calc(355px * var(--scale)); height: calc(355px * var(--scale)); margin: 16px auto 56px;
+    border-radius: 50%; border: 2px solid #a4afa4; outline: 1px solid #a4afa4; outline-offset: 9px; background: #f9eed8;
+  }
+{% endblock %}
+{% macro landscape() %}
+  <svg class="scroll" viewBox="{{ '438 0 465 465' if card.kind == 'ending' else '0 55 1080 346' if card.kind == 'body' else '0 0 1080 450' }}">
+    <defs>
+      <filter id="brush">
+        <feTurbulence type="fractalNoise" baseFrequency=".035 .055" numOctaves="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <linearGradient id="mist" x2="0" y2="1">
+        <stop stop-color="#426664"/><stop offset=".55" stop-color="#74918a"/>
+        <stop offset="1" stop-color="#9cb4aa" stop-opacity="0"/>
+      </linearGradient>
+      <g id="pine" fill="#1f4140">
+        <path d="M-2 2L0-104 3 2zM0-107Q-3-79-14-72l9-1-16 21 10-2-17 21 18-4-26 24 28-5-20 9 27-6 29 4-20-9 26 7-22-23 15 4-16-21 11 3-16-25 9 4Z"/>
+      </g>
+      <path id="bird" d="M0 0q15-3 26 9Q35-11 58-15 36-7 28 17 16 1 0 0Z" fill="#183536"/>
+    </defs>
+    <circle cx="732" cy="{{ 142 if card.kind == 'body' else 114 }}" r="71" fill="#d56746"/>
+    <g filter="url(#brush)" fill="url(#mist)">
+      <path d="M-30 134L67 86 127 96 229 34 264 50 309 112 344 88 377 124 437 157 532 97 572 107 669 176 776 138 849 77 880 88 925 49 1006 96 1110 58V253H-30Z" opacity=".48"/>
+      <path d="M-30 74L48 94 77 124 154 137 221 178 265 135 314 144 372 199 413 205 486 176 564 210 630 195 698 220 770 176 811 180 948 91 969 104 1100 57V294H-30Z" opacity=".76"/>
+      <path d="M-30 106L66 182 90 165 154 222 217 198 312 253 362 251 458 280 546 310 682 266 817 211 851 222 932 164 990 155 1100 92V347H-30Z"/>
+      <path d="M-30 199L48 196 104 252 124 230 232 281 257 277 315 316 395 338 213 333-30 355ZM842 314L931 275 968 277 1014 231 1120 192V309Z" fill="#395d57"/>
+    </g>
+    <g fill="#fffcef" opacity=".7">
+      <path d="M189 176q137 11 298-3l-152 10zM575 132l217 4 72-6zM534 257l214-5 108 7Z"/>
+    </g>
+    <g transform="translate(0 {{ 52 if card.kind == 'body' else 0 }})">
+      <use href="#bird" x="474" y="44"/>
+      <use href="#bird" transform="translate(562 68) scale(.78)"/>
+      <use href="#bird" transform="translate(605 40) scale(.48)"/>
+    </g>
+    <g stroke="#80948c" stroke-width="1.5">
+      <path d="M127 342h327m-183 11h142M764 336h265M421 376h185m28 0h42m38 0h81M538 389h34m12 0h132m-117 14h66M376 398h97"/>
+    </g>
+    <g fill="#203b39">
+      <path d="M521 343q79 21 203 0l-33 20H554z"/>
+      <path d="M608 351q-7-56 57-32l19 32z"/>
+      <path d="M612 346q0-35 31-29l19 32Z" fill="#a7805b"/>
+      <path d="M565 346l7-31 9 1 15 30Z" fill="#a03220"/>
+      <circle cx="577" cy="311" r="6"/>
+      <path d="M557 312l17-12 20 10z"/>
+      <path d="M551 308l48 68" stroke="#253d37" stroke-width="3"/>
+    </g>
+    {% for x,y,s in [(906,290,0.33),(927,280,0.38),(947,282,0.59),(987,264,0.8),(1006,256,0.7),(1042,249,0.9),(1070,239,1.2)] %}
+      <use href="#pine" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+    {% endfor %}
+    <path d="M-20 299l91 36 46-10 94 29 48-3 144 70-121-11-90 18-212-13z" fill="#1b3b38" filter="url(#brush)"/>
+    {% for x,y,s in [(11,337,2.3),(52,347,1.64),(99,339,2.12),(149,350,1.3),(177,364,1.52),(216,378,0.9),(241,383,0.71),(279,394,0.48)] %}
+      <use href="#pine" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+    {% endfor %}
+  </svg>
+{% endmacro %}
+{% block page %}
+<svg width="1080" height="1440" class="fibres">
+  <pattern id="paper" width="120" height="120" patternUnits="userSpaceOnUse">
+    <filter id="grain"><feTurbulence baseFrequency=".48 .25" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="120" height="120" filter="url(#grain)"/>
+  </pattern>
+  <rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>
+<header>
+  <strong><span class="seal">山<br>水</span>{{ brand }}</strong>
+  <time>{{ day[:4] }} 年 {{ day[5:7] }} 月 {{ day[8:] }} 日</time>
+</header>
+<main>
+  <article>
+    {% if card.kind != 'cover' %}{{ landscape() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    <p>{{ card.body }}</p>
+    {% if card.kind == 'cover' %}{{ landscape() }}{% endif %}
+  </article>
+</main>
+<footer>第 {{ number }} 页　共 {{ total }} 页</footer>
+{% endblock %}

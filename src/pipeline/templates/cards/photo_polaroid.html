@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.65), transparent 55%),
+      linear-gradient(155deg, #ebe4d8 0%, #dfd6c7 52%, #d4c9b8 100%);
+    color: #26221e;
+    padding: 58px 72px 54px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    row-gap: 28px;
+  }
+  header {
+    font: 500 25px/1.2 var(--sans);
+    color: #6b6154;
+    letter-spacing: 0.08em;
+  }
+  .polaroid {
+    background: #fdfbf7;
+    padding: 36px 36px 46px;
+    border-radius: 6px;
+    box-shadow:
+      0 26px 60px rgba(42, 33, 22, 0.18),
+      0 6px 16px rgba(42, 33, 22, 0.1),
+      inset 0 0 0 1px rgba(120, 102, 82, 0.12);
+    display: grid;
+    grid-template-rows: 740px minmax(0, 1fr);
+    row-gap: 36px;
+    min-height: 0;
+  }
+  .frame-photo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #23211e;
+    border-radius: 2px;
+  }
+  .frame-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.03) saturate(0.95);
+  }
+  .frame-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.16);
+  }
+  main {
+    align-items: center;
+    padding: 0 12px;
+  }
+  article {
+    --title: 52px;
+    --text: 33px;
+    font-family: var(--serif);
+    text-align: left;
+  }
+  body.cover article {
+    --title: 58px;
+    --text: 34px;
+    text-align: center;
+  }
+  h1 {
+    font-weight: 700;
+    color: #1f1b17;
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+  p {
+    color: #544b41;
+    font-family: var(--sans);
+    line-height: 1.58;
+  }
+  footer {
+    font: 500 24px/1 var(--sans);
+    color: #7c7163;
+    letter-spacing: 0.1em;
+  }
+{% endblock %}
+{% block page %}
+  <header>
+    <b>{{ brand }}</b>
+    <time>{{ day }}</time>
+  </header>
+  <div class="polaroid">
+    <div class="frame-photo">
+      <img src="{{ photo_uri }}" alt="">
+    </div>
+    <main>
+      <article>
+        <h1>{{ card.title }}</h1>
+        {% if card.body %}<p>{{ card.body }}</p>{% endif %}
+      </article>
+    </main>
+  </div>
+  <footer>
+    <span>INSTANT FILM</span>
+    <span>{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+  </footer>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 117px; --text: 54px; --ink: #153c54; --sky: #9ee4fa; --cream: #fff9d6;
+    --sun: #ffe984; --cloud: #fffdf0; --mist: #d5f5fa; --ridge: #6baeb9; --shade: #387f7d;
+    --fern: #53aa62; --leaf: #91d65b; --lime: #ceec74; --field: #87cc66; --track: #dc714b;
+    --wood: #f7b15d; --wall: #ffedb6; --glass: #4983a0; --glint: #a9dcdc; --accent: #ed5946;
+    padding: 69px 77px 0; row-gap: 16px; color: var(--ink); background: var(--sky);
+  }
+  header strong { display: flex; gap: 22px; align-items: center; font-size: 35px; font-weight: 900; }
+  time, .count { font: 700 34px "Liberation Mono", monospace; letter-spacing: .045em; }
+  article { text-align: center; }
+  h1 { font-weight: 900; line-height: 1.28; text-shadow: .052em .052em var(--cream); text-wrap: pretty; }
+  p { font-weight: 600; margin-top: 44px; line-height: 1.54; }
+  footer { position: relative; margin: 0 -77px; }
+  .count { position: absolute; right: 78px; bottom: 36px; color: var(--cream); }
+  .body { --sky: #d8f7f5; --title: 96px; --text: 62px; }
+  .body article { text-align: left; }
+  .body p { text-wrap: pretty; font-weight: 500; line-height: 1.65; }
+  .body h1 { text-shadow: .05em .05em #98daaf; }
+  .meter { margin-top: 40px; display: flex; gap: 9px; }
+  .meter i { width: 24px; height: 24px; background: var(--shade); }
+  .meter i.lit { background: var(--accent); }
+  .ending {
+    --sky: #ffcf90; --cream: #fff6dd; --sun: #fff9a9; --cloud: #ffefd1; --mist: #ffb478;
+    --ridge: #c08e99; --shade: #66628a; --fern: #437273; --leaf: #8ca668; --lime: #d4cc6a;
+    --field: #b69e65; --track: #bc6450; --glass: #975a66; --glint: #ffbd57; --wall: #e9a46d;
+    --ink: #263051; --title: 72px; --text: 78px;
+  }
+  .ending h1 { color: #9a3d33; text-shadow: none; }
+  .ending p { font-weight: 800; line-height: 1.45; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>
+    <svg width="55" height="50" viewBox="0 0 11 10" shape-rendering="crispEdges">
+      <path fill="currentColor" d="M1 0H5V1H6V0H10V1H11V5H10V6H9V7H8V8H7V9H6V10H5V9H4V8H3V7H2V6H1V5H0V1H1Z"/>
+      <path fill="var(--accent)" d="M2 1H4V2H5V3H6V2H7V1H9V2H10V5H9V6H8V7H7V8H6V9H5V8H4V7H3V6H2V5H1V2H2Z"/>
+      <path d="M2 2h2v1H3v1H2Z" fill="var(--cloud)"/>
+    </svg>{{ brand }}
+  </strong>
+  <time>{{ day|replace("-", "/") }}</time>
+</header>
+<main>
+  <article>
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'body' %}
+      <div class="meter">{% for i in range(total) %}<i class="{{ 'lit' if i < number }}"></i>{% endfor %}</div>
+    {% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>
+  {% set end = card.kind == 'ending' %}
+  {% set top = 17 if card.kind == 'body' else 14 if end else 0 %}
+  <svg width="1080" height="{{ (108-top)*6 }}" viewBox="0 {{ top }} 180 {{ 108-top }}" shape-rendering="crispEdges" fill="var(--ink)">
+    <defs>
+      <g id="cloud">
+        <path fill="var(--cloud)" d="M0 28H6V25H11V20H14V18H18V17H23V12H25V8H29V4H33V2H37V0H46V2H51V5H54V11H56V13H61V11H68V13H72V16H75V20H79V23H85V25H88V28H95V30H0Z"/>
+        <path fill="var(--mist)" d="M0 28H15V25H21V21H24V18H27V23H34V20H39V17H44V15H46V11H49V5H51V11H54V18H59V16H64V19H68V24H79V26H73V27H88V28H95V30H0Z"/>
+        <path fill="var(--cloud)" d="M16 26h13v1H16ZM44 21h2v-2h4v2h2v2h-8ZM62 25h5v1h-5Z"/>
+      </g>
+      <path id="bird" d="M0 0H3V1H4V2H5V1H6V0H9V1H7V2H6V3H5V4H4V3H3V2H2V1H0Z"/>
+      <g id="tree">
+        <path d="M-1 0V-9H-7V-12H-9V-20H-7V-24H-5V-26H0V-28H4V-25H8V-21H10V-12H7V-8H2V0Z" fill="var(--shade)"/>
+        <path d="M-8-16V-20H-6V-24H-4V-26H4V-24H7V-20H8V-15H4V-13H1V-15H-3V-12H-6V-16Z" fill="var(--fern)"/>
+        <path d="M-8-20H-6V-24H-4V-26H0V-28H3V-24H5V-22H3V-20H-2V-17H-6V-19H-8ZM1-17H5V-15H1Z" fill="var(--leaf)"/>
+        <path d="M-5-24H-1V-25H1V-23H-3V-22H-5ZM-7-21H-5V-19H-7Z" fill="var(--lime)"/>
+        <path d="M-1 0V-10H-3V-12H-2V-11H0V-7H2V-12H3V-7H2V0Z"/>
+      </g>
+      <g id="bush">
+        <path fill="var(--fern)" d="M0 0V-5H2V-8H7V-6H10V-10H14V-13H20V-10H22V-4H26V-7H31V0Z"/>
+        <path fill="var(--leaf)" d="M1-5H3V-8H7V-6H9V-4H5V-5H4V-3H1ZM10-8V-10H14V-13H20V-11H16V-9H13V-8Z"/>
+        <path fill="var(--shade)" d="M0 0V-3H3V-1H7V-4H10V-2H14V-6H17V-4H20V-8H22V-4H25V-2H27V-5H31V0Z"/>
+      </g>
+      <g id="window">
+        <path d="M0 0h6v6H0Z" fill="var(--glass)"/>
+        <path d="M0 0H5V1H4V2H3V3H2V4H1V5H0Z" fill="var(--glint)"/>
+        <path d="M3 0h1v6H3Z" fill="var(--wall)"/>
+      </g>
+    </defs>
+    {% if top != 17 %}
+      <path fill="var(--sun)" transform="translate({{ 108 if end else 48 }} {{ 33 if end else 15 }})"
+            d="M-11-4H-10V-7H-8V-9H-5V-11H5V-9H8V-7H10V-4H11V4H10V7H8V9H5V11H-5V9H-8V7H-10V4H-11Z"/>
+      <use href="#cloud" x="{{ -14 if end else 72 }}" y="{{ 15 if end else 1 }}"/>
+      <use href="#cloud" x="{{ 102 if end else -45 }}" y="{{ 24 if end else 20 }}"/>
+      <path d="M12 16H26M64 25H93M102 34H161M158 9H176" stroke="var(--cloud)" stroke-width="1"/>
+      {% if not end %}<use href="#bird" x="74" y="9"/><use href="#bird" x="64" y="15"/>{% endif %}
+    {% endif %}
+    <path d="M0 36H16V39H27V42H34V45H48V49H58V52H66V49H77V46H85V40H91V37H102V39H109V42H114V47H135V42H145V37H152V35H166V31H180V73H0Z" fill="var(--ridge)"/>
+    <path d="M0 46H21V50H38V52H71V55H88V52H101V54H119V52H135V49H146V46H156V43H180V75H0Z" fill="var(--shade)"/>
+    <g transform="translate(8 36)">
+      <path fill="var(--wall)" d="M0 36V6H31V-3H47V6H79V36Z"/>
+      <path fill="var(--wood)" d="M1 7H31V9H1ZM47 7H79V9H47ZM0 16H31V18H0ZM47 16H79V18H47ZM0 25H31V27H0ZM47 25H79V27H47ZM45 0H47V35H45Z"/>
+      <path d="M-1 5H30V7H-1ZM29-5H49V-2H29ZM47 5H80V7H47ZM34 20H44V36H34Z"/>
+      {% for y in [9,18,27] %}{% for x in [1,9,17,24,48,56,64,72] %}
+        <use href="#window" x="{{ x }}" y="{{ y }}"/>
+      {% endfor %}{% endfor %}
+      <rect x="37" y="22" width="4" height="14" fill="var(--glass)"/>
+      <path d="M33 2H35V0H43V2H45V10H43V12H35V10H33Z"/>
+      <path fill="var(--cream)" d="M34 3H36V1H42V3H44V9H42V11H36V9H34Z"/>
+      <path d="M39 2H40V6H43V7H39Z"/>
+    </g>
+    <path fill="var(--track)" d="M0 66H180V108H0Z"/>
+    <path fill="var(--field)" d="M0 66H180V75H148V77H54V80H0Z"/>
+    <path d="M0 68H180V69H0ZM0 77H54V76H148V74H180V75H148V77H54V78H0ZM0 82H64V81H109V80H158V79H180V80H158V81H109V82H64V83H0ZM0 87H78V86H156V85H180V86H156V87H78V88H0Z" fill="var(--cream)"/>
+    {% for x,y,s in [(0,73,1.6),(15,72,0.94),(27,70,0.64),(74,69,0.65),(90,70,0.83),(101,70,0.7),(157,73,1.28),(175,72,1.57)] %}
+      <use href="#tree" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+    {% endfor %}
+    {% for x in [-7,21,53,86,115,147,174] %}<use href="#bush" transform="translate({{ x }} 71) scale(1 .47)"/>{% endfor %}
+    <g transform="translate(121 28)">
+      <path d="M-2 50H25V48H28V51H-2Z" fill="var(--shade)"/>
+      <path d="M17 50V15H12V9H21V50Z"/>
+      <path d="M18 49V12H20V49Z" fill="#a0b7b9"/>
+      <path d="M-13 0H14V18H-13Z"/>
+      <path d="M-12 1H13V17H-12Z" fill="var(--cloud)"/>
+      <path d="M-5 8V14H6V8Z" fill="none" stroke="var(--track)"/>
+      <path d="M-6 15H7V17H-6Z" fill="var(--accent)"/>
+      <path d="M-5 17V21H-4V24H-3V27H4V24H5V21H6V17H4V21H-3V17ZM-1 17H1V27H-1Z" fill="var(--cream)"/>
+    </g>
+    <path fill="var(--ink)" d="M0 89H180V108H0Z"/>
+    <path fill="var(--fern)" d="M0 88H16V85H24V88H44V90H81V88H113V90H148V87H153V89H180V92H0Z"/>
+    <g transform="translate({{ 79 if end else 99-number*5 }} 83)">
+      <path d="M-12 5H5V7H-12Z" fill="var(--shade)"/>
+      <path d="M-7-3H-5V-6H-3V-7H3V-6H5V-4H7V3H5V5H3V7H-3V6H-5V4H-7Z"/>
+      <path d="M-6-2H-4V-5H-2V-6H2V-4H4V-3H6V2H4V4H2V6H-2V5H-4V3H-6Z" fill="var(--accent)"/>
+      <path d="M-6-2H-4V-5H-2V-6H2V-2H-1V0H-6Z" fill="var(--wood)"/>
+      <path d="M-6 1H1V0H6V1H2V2H-6ZM-3-6H-2V-2H0V3H1V6H0V4H-1V-1H-3ZM4-4H3V-2H2V3H3V5H4V3H3V-1H4Z"/>
+    </g>
+    <use href="#bush" transform="translate(-6 103) scale(1.8 1.4)"/><use href="#bush" transform="translate(30 110) scale(1.5 1.18)"/>
+    {% for i in range(35) %}
+      <path d="M{{ (71*i)%178 }} {{ 89+(13*i)%5 }}h{{ 1+i%4 }}v-1h-1v-1h-1v2Z" fill="{{ 'var(--leaf)' if i%3 else 'var(--lime)' }}"/>
+    {% endfor %}
+  </svg>
+  <span class="count">{{ "%02d / %02d"|format(number,total) }}</span>
+</footer>
+{% endblock %}

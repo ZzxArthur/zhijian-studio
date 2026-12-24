@@ -1,0 +1,148 @@
+{%- macro titles(options, formulas=[]) -%}
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:17px;line-height:1.65">
+  {% for title in options %}
+  <tr>
+    <td valign="top" width="30" style="color:#347063;padding:6px 0;font:italic bold 17px/1.65 Georgia,serif">{{ "ABCDE"[loop.index0] }}</td>
+    <td style="padding:6px 0;color:#173743;{% if not loop.first %}border-top:1px solid #e2e9e6;{% endif %}">{{ title }}
+      {% if formulas %}
+        <span style="display:inline-block;margin-left:8px;padding:1px 8px;background:#eaf3ed;color:#35665d;font-size:13px">{{ formulas[loop.index0] }}</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{%- endmacro -%}
+{%- macro section_title(number, heading) -%}
+<h2 style="margin:0 0 16px;font-size:23px;line-height:1.4;color:#123941">
+  <span style="font:italic normal 26px Georgia,serif;color:#367869">{{ number }}.</span>&nbsp; {{ heading }}
+</h2>
+{%- endmacro -%}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ day }} · {{ brief.topic }}</title>
+<style>
+  @media screen and (max-width:520px) {
+    .outer {padding:0!important}
+    .pad {padding:24px 18px!important}
+    .headline {font-size:26px!important}
+  }
+  .article p {margin:0 0 16px}
+  .article blockquote {border-left:3px solid #559180;color:#35665d;margin:18px 0;padding-left:16px}
+  .article pre {white-space:pre-wrap}
+  .article a {color:#176353}
+</style>
+</head>
+<body style="margin:0;background:#eaf0ef;color:#243e43;font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif">
+<table role="presentation" cellspacing="0" cellpadding="0" width="100%" style="background:#eaf0ef">
+<tr><td align="center" class="outer" style="padding:28px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:700px;background:#fff;text-align:left;font-size:16px;line-height:1.8;overflow-wrap:anywhere;word-break:break-word">
+  <tr><td class="pad" style="padding:32px 40px 35px;background:#123941;color:#f7faf8;border-top:6px solid #beeaab">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.6;color:#beeaab">
+      <tr><td><b>{{ mode }}</b>&ensp; / &ensp;{% if mock %}模拟稿，勿发布{% else %}待审稿{% endif %}</td>
+      <td align="right" style="white-space:nowrap">{{ day }}</td></tr>
+    </table>
+    <h1 class="headline" style="margin:16px 0 10px;font:700 32px/1.4 'Noto Serif CJK SC','Songti SC',serif">{{ brief.topic }}</h1>
+    <div style="line-height:1.75">{{ brief.angle }}</div>
+    <div style="border-top:1px solid #426168;margin-top:21px;padding-top:15px;font-size:14px;color:#d0e3df">
+      参考方向&emsp;{{ direction }}<br>
+      {% if idea %}指定选题&emsp;#{{ idea.id }}&ensp;{{ idea.title }}{% else %}引用语料&emsp;{% if vault %}#{{ vault.id }}&ensp;{{ vault.title }}{% else %}无{% endif %}{% endif %}
+    </div>
+  </td></tr>
+  <tr><td class="pad" style="padding:32px 40px">
+    {{ section_title('01', '小红书发布区') }}
+    {{ titles(xhs.titles, xhs.title_formulas) }}
+    <div style="margin:18px 0 26px;padding:20px;background:#f0f6f3;color:#153f3b;line-height:1.85">
+      {% for line in xhs.body.splitlines() %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+      <br><br>{% for tag in xhs.hashtags %}<span style="white-space:nowrap;color:#1c695c">{{ tag }}</span>{% if not loop.last %} {% endif %}{% endfor %}
+    </div>
+    {% if xhs.first_comments %}
+    <h3 style="font-size:17px;margin:0 0 8px;color:#173743">作者首评备选</h3>
+    {% for comment in xhs.first_comments %}
+      <div style="padding-left:14px;margin:0 0 14px;border-left:3px solid #b4cdc5;white-space:pre-wrap">{{ comment }}</div>
+    {% endfor %}
+    {% endif %}
+    {% if xhs.short_post %}
+    <h3 style="font-size:17px;margin:22px 0 8px;color:#173743">短动态 &nbsp; <span style="font-size:14px;font-weight:400;color:#526e70">朋友圈 · 即刻 · 视频号</span></h3>
+    <div style="margin:0 0 26px;padding:16px 20px;background:#f8f5ee;white-space:pre-wrap">{{ xhs.short_post }}</div>
+    {% endif %}
+    <p style="font-weight:600;font-size:15px;margin:0 0 10px">卡片预览 &nbsp; <span style="font-weight:400;color:#526e70">共 {{ images|length }} 张，原图见附件</span></p>
+    {% if brief.mode == "spark" %}
+    <img src="{{ images[0] }}" alt="共鸣大字报" width="300" style="display:block;width:100%;max-width:300px;height:auto;margin:auto">
+    {% else %}
+    <table role="presentation" cellspacing="0" cellpadding="0" width="100%" style="table-layout:fixed">
+    {% for row in images|batch(3, '') %}
+      <tr>{% for src in row %}
+        <td width="33%" valign="top" style="padding:3px">
+        {% if src %}<img src="{{ src }}" alt="小红书卡片" width="194" style="display:block;width:100%;height:auto;border:0">{% endif %}
+        </td>
+      {% endfor %}</tr>
+    {% endfor %}
+    </table>
+    {% endif %}
+  </td></tr>
+  <tr><td class="pad" style="padding:32px 40px 38px;border-top:8px solid #eaf0ef">
+    {{ section_title('02', '公众号短稿' if brief.mode == 'spark' else '长文发布区') }}
+    {{ titles(article.titles) }}
+    <div style="border-top:2px solid #b4cdc5;margin:20px 0;padding-top:22px;color:#243e43;line-height:1.95;font-size:17px">{{ article.lead }}</div>
+    <div class="article" style="color:#243e43;line-height:1.95;font-size:17px">
+    {% for heading, body in sections %}
+      <h3 style="font-size:21px;line-height:1.6;color:#123941;margin:26px 0 13px">{{ heading }}</h3>
+      {{ body }}
+    {% endfor %}
+    </div>
+    <p style="margin:22px 0 0;border-left:4px solid #5c947e;padding-left:16px;color:#1a6256;font-size:17px;font-weight:600">{{ article.question }}</p>
+  </td></tr>
+  <tr><td class="pad" style="padding:32px 40px;border-top:8px solid #eaf0ef">
+    {% set has_other = extra and (extra.douyin or extra.zhihu or extra.toutiao) %}
+    {% if has_other %}
+    {{ section_title('03', '其他平台发布区') }}
+    {% if extra.douyin %}
+    <h3>抖音图文</h3>
+    <div style="white-space:pre-wrap">{{ extra.douyin.caption }}<br>{{ extra.douyin.hashtags|join(' ') }}</div>
+    <p>配乐建议 · {{ extra.douyin.bgm }}</p>
+    {% for comment in extra.douyin.pinned_comments %}<p>置顶备选 · {{ comment }}</p>{% endfor %}
+    {% endif %}
+    {% if extra.zhihu %}
+    <h3>知乎 · {{ extra.zhihu.question }}</h3>
+    <div style="white-space:pre-wrap">{{ extra.zhihu.answer }}</div>
+    {% endif %}
+    {% if extra.toutiao %}
+    <h3>微头条 · 配图 {{ extra.toutiao.image_indices|join('、') }}</h3>
+    <div style="white-space:pre-wrap;margin-bottom:30px">{{ extra.toutiao.body }}</div>
+    {% endif %}
+    {% endif %}
+    {{ section_title('04' if has_other else '03', '参考素材与出处') }}
+    {% for item in news %}
+    <div style="margin-top:15px">
+      <div style="font-size:14px;color:#516e70">{{ item.source }}{% if item.published_at %}&ensp; / &ensp;{{ item.published_at }}{% endif %}</div>
+      <a href="{{ item.url }}" style="text-decoration:underline;color:#126251">{{ item.title }}</a>
+    </div>
+    {% endfor %}
+    {% if vault %}
+    <div style="margin-top:19px;padding:17px 20px;background:#f4f5ed">
+      <strong>语料 #{{ vault.id }}&ensp;{{ vault.title }}</strong>
+      <div style="font-size:14px;color:#516e70">{{ vault.source or '个人语料库' }}{% if vault.era_or_year %}&ensp; / &ensp;{{ vault.era_or_year }}{% endif %}</div>
+      <div style="margin-top:9px;white-space:pre-wrap">{{ vault.content }}</div>
+    </div>
+    {% endif %}
+    {% if idea %}
+    <div style="margin-top:10px">
+      <strong>选题库 #{{ idea.id }} · {{ idea_kind }} · {{ idea.title }}</strong>
+      <div style="margin-top:9px;white-space:pre-wrap">{{ idea.summary }}</div>
+      <p>{{ idea.question }}</p>
+    </div>
+    {% endif %}
+    {% if not news and not vault and not idea %}<div>本次未引用外部来源或语料。</div>{% endif %}
+  </td></tr>
+  <tr><td style="background:#dce8e4;text-align:center;padding:18px;color:#355859;font-size:13px;line-height:1.7">
+    附件 publish.zip 包含高清卡片、article.md 和 xhs_post.txt{% if extra %}，另含抖音、知乎及微头条稿件{% endif %}<br>
+    两份稿件均采用标题 A，发布前请核对事实与引用。
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    --paper: #FFFCE0; --ink: #2C2C2C; --marker: #32eddf99;
+    width: 1080px; height: 1440px; overflow: hidden;
+    position: relative; padding: 255px 96px 238px;
+    background: var(--paper); color: var(--ink);
+  }
+  body[data-paper="#DDFCE0"] { --paper: #DDFCE0; --marker: #fff12ac9; }
+  body[data-paper="#FFE8EE"] { --paper: #FFE8EE; --marker: #31ead88f; }
+  body[data-paper="#E3F3FF"] { --paper: #E3F3FF; --marker: #ff69ae94; }
+  body[data-paper="#F7F3EA"] { --paper: #F7F3EA; --marker: #ffef23c4; }
+  body::before {
+    content: "“"; position: absolute; top: 70px; left: 80px;
+    font: 900 355px/1 "Liberation Sans", Arial, sans-serif; opacity: .14;
+  }
+  body::after {
+    content: ""; position: absolute; right: 96px; bottom: 136px;
+    width: 130px; height: 13px; background: currentColor; opacity: .28;
+  }
+  main { height: 100%; display: flex; align-items: center; }
+  h1 {
+    min-width: 0; width: 100%; text-wrap: balance; line-break: strict; overflow-wrap: anywhere;
+    font: 900 186px/1.48 {% if font %}{{ font|tojson }}, {% endif %}"Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  mark {
+    color: inherit;
+    background: linear-gradient(transparent 58%, var(--marker) 58% 88%, transparent 88%);
+    box-decoration-break: clone;
+  }
+  .together { white-space: nowrap; }
+</style>
+{% set before, keyword, after = card.body.split('==') %}
+<body data-paper="{{ card.color }}">
+<main>
+  <h1><span>{{ before }}</span><mark>{{ keyword }}</mark><span>{{ after }}</span></h1>
+</main>
+<script>
+(() => {
+  const frame = document.querySelector('main')
+  const quote = document.querySelector('h1')
+  const segments = new Intl.Segmenter('zh-CN', { granularity: 'word' })
+
+  // 优先按「铺垫 / 高亮 / 收尾」断句，长句按中文词组折行。
+  async function layout() {
+    const shortPhrases = [...quote.children].every(part => {
+      const length = [...part.textContent].length
+      return length >= 2 && length <= 7
+    })
+    for (const part of quote.children) {
+      const text = part.textContent
+      const together = shortPhrases || (part.tagName === 'MARK' && [...text].length <= 5)
+      part.classList.toggle('together', together)
+      if (together) continue
+      part.replaceChildren()
+      for (const { segment, isWordLike } of segments.segment(text)) {
+        if (isWordLike && segment.length > 1 && segment.length <= 4) {
+          const word = document.createElement('span')
+          word.className = 'together'
+          word.textContent = segment
+          part.append(word)
+        } else part.append(segment)
+      }
+    }
+    await document.fonts.ready
+    for (let size = 186; size >= 82; size -= 2) {
+      quote.style.fontSize = size + 'px'
+      if (quote.offsetHeight <= frame.clientHeight && quote.scrollWidth <= frame.clientWidth) return true
+    }
+    return false
+  }
+
+  function redraw() {
+    window.cardFits = layout()
+    if (window.parent !== window) {
+      window.cardFits.then(ok => parent.postMessage(ok ? 'card-ready' : 'card-overflow', '*'))
+    }
+  }
+  window.addEventListener('message', ({source, data}) => {
+    if (source !== window.parent || data?.type !== 'spark-preview') return
+    const parts = data.body.split('==')
+    document.body.dataset.paper = data.color
+    for (const part of quote.children) part.textContent = parts.shift() || ''
+    redraw()
+  })
+  redraw()
+})()
+</script>
+</body>
+</html>

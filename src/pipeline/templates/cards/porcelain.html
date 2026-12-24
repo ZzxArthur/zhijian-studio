@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 114px; --text: 54px; --blue: #153a7a; --white: #fafffb;
+    color: var(--white); font-family: var(--serif); padding: 90px 94px 79px;
+    background: radial-gradient(ellipse at center, #295da5, #143678 69%, #0d275c);
+  }
+  .fret { position: absolute; left: 0; top: 18px; width: 100%; height: 44px; }
+  .fret.bottom { top: auto; bottom: 18px; transform: rotate(180deg); }
+  header, footer { font-size: 32px; letter-spacing: .08em; }
+  header strong { font-size: 39px; }
+  article { text-align: center; }
+  h1 { line-height: 1.3; }
+  .china { width: 100%; height: calc(452px * var(--scale)); margin: 44px auto; }
+  footer { gap: 34px; }
+  footer::before, footer::after { content: ""; flex: 1; border-bottom: 1px solid currentColor; opacity: .65; }
+  .body { --title: 96px; --text: 61px; color: var(--blue); background: radial-gradient(ellipse, white, #e5eff5); }
+  .body article { text-align: left; }
+  .body .china { height: calc(186px * var(--scale)); margin: 42px auto; }
+  .body p { color: #183256; text-wrap: wrap; line-height: 1.7; }
+  .ending { --title: 69px; --text: 80px; }
+  .ending h1 { color: #c0dff4; }
+  .ending p { font-weight: 700; line-height: 1.45; margin-top: 34px; }
+  .ending .china { height: calc(387px * var(--scale)); margin: 0 0 48px; }
+{% endblock %}
+{% macro china() %}
+<svg class="china" viewBox="{{ '0 0 900 198' if card.kind == 'body' else '0 0 900 470' }}" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glaze">
+      <stop stop-color="#88a3bf"/><stop offset=".17" stop-color="#ecf5fa"/>
+      <stop offset=".41" stop-color="white"/><stop offset=".74" stop-color="#e4f0f4"/>
+      <stop offset="1" stop-color="#7995b6"/>
+    </linearGradient>
+    <linearGradient id="shadow">
+      <stop stop-color="#133465" stop-opacity=".5"/><stop offset=".27" stop-color="white" stop-opacity=".1"/>
+      <stop offset=".66" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#183966" stop-opacity=".52"/>
+    </linearGradient>
+    <g id="lotus" fill="#dcecf5" stroke="#204c91" stroke-width="3.2">
+      {% for offset in [0,22.5] %}
+        <g transform="rotate({{ offset }}) scale({{ 0.75 if offset else 1 }})">
+          {% for angle in range(0,360,45) %}
+            <g transform="rotate({{ angle }})">
+              <path d="M0 0C-10-15-45-37-16-57Q-9-60 0-75 9-60 16-57C45-37 10-15 0 0Z"/>
+              <path d="M0-9Q-37-40 0-60 36-40 0-9" fill="#386bb3"/>
+              <path d="M0-10L0-51M0-17L-10-40M0-17L10-40" fill="none" stroke="#e5f3fc" stroke-width="1.7"/>
+            </g>
+          {% endfor %}
+        </g>
+      {% endfor %}
+      <circle r="18"/>
+      <circle r="13" fill="#245397"/>
+      {% for a in range(0,360,60) %}<circle transform="rotate({{ a }})" cy="-9" r="2.7" stroke="none" fill="white"/>{% endfor %}
+    </g>
+    <g id="scroll" stroke="#174184" fill="none" stroke-width="4">
+      <path d="M0 0C-14-43 46-61 63-35S40 8 29-9Q20-25 37-26T42-14"/>
+      <path d="M2-16Q17-78 90-64Q75-58 89-49C42-72 33-36 2-16ZM67-27Q83-59 115-47 92-44 104-28Z" fill="#2561ad"/>
+      <path d="M21-39Q39-58 72-57" stroke="#b6d3f2" stroke-width="2"/>
+    </g>
+    <pattern id="waves" width="34" height="33" patternUnits="userSpaceOnUse">
+      <path d="M0 33Q0 3 17 0Q34 3 34 33M5 33Q5 11 17 7Q29 11 29 33M10 33Q17-4 24 33" fill="none" stroke="#164489" stroke-width="3"/>
+    </pattern>
+    <g id="plate">
+      <circle r="221" fill="url(#glaze)" stroke="#dff1ff" stroke-width="5"/>
+      <circle r="213" fill="none" stroke="#174184" stroke-width="7"/>
+      <circle r="201" fill="none" stroke="#3464a5" stroke-width="3"/>
+      {% for angle in range(0,360,18) %}
+        <g transform="rotate({{ angle }}) translate(0 -165)">
+          <use href="#lotus" transform="scale(.35)"/>
+          <path d="M-22 24Q0 41 22 24M-22-26Q0-41 22-26" fill="none" stroke="#2a5193" stroke-width="4"/>
+        </g>
+      {% endfor %}
+      <circle r="128" stroke="#193e83" fill="#eaf4f9" stroke-width="6"/>
+      {% for a in range(0,360,60) %}
+        <use href="#scroll" transform="rotate({{ a }}) translate(-16 -52) scale(.72)"/>
+      {% endfor %}
+      <use href="#lotus" transform="scale(.95)"/>
+    </g>
+    <path id="vase" d="M-68 22Q-20 107-86 159C-169 216-153 327-91 388L-99 404Q-55 420 0 420T99 404L91 388C153 327 169 216 86 159Q20 107 68 22Z"/>
+    <clipPath id="bottle"><use href="#vase"/></clipPath>
+  </defs>
+  {% if card.kind == 'cover' %}
+    <ellipse cx="446" cy="413" rx="420" ry="46" fill="#0c214d" opacity=".6"/>
+    <use href="#plate" transform="translate(245 252) scale(.81)"/>
+    <g transform="translate(533 4)">
+      <use href="#vase" fill="url(#glaze)" stroke="#f8fdff" stroke-width="4"/>
+      <g clip-path="url(#bottle)">
+        <path d="M-93 28Q0 54 93 28M-68 115Q0 133 68 115M-116 173Q0 205 116 173M-123 341Q0 375 123 341M-112 378Q0 404 112 378" fill="none" stroke="#194285" stroke-width="8"/>
+        <rect x="-96" y="45" width="192" height="69" fill="url(#waves)"/>
+        {% for x in [-110,-55,0,55,110] %}
+          <use href="#lotus" transform="translate({{ x }} 155) scale(.35)"/>
+        {% endfor %}
+        <use href="#lotus" transform="translate(0 272) scale(1.07)"/>
+        {% for s in [1,-1] %}
+          <use href="#scroll" transform="scale({{ s }} 1) translate(48 261) scale(1.05)"/>
+          <use href="#scroll" transform="scale({{ s }} -1) translate(46 -285) scale(.94)"/>
+        {% endfor %}
+        <rect x="-155" y="362" width="310" height="26" fill="url(#waves)"/>
+      </g>
+      <use href="#vase" fill="url(#shadow)"/>
+      <ellipse cy="21" rx="68" ry="10" fill="#1c4075" stroke="#eef6fa" stroke-width="5"/>
+      <path d="M-90 188Q-136 248-101 319" fill="none" stroke="#fff" stroke-width="16" opacity=".55" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(707 286)">
+      <path d="M-62 134v23q63 19 124 0v-23M-138 10C-120 176 120 176 138 10Z" fill="url(#glaze)" stroke="#e6f6ff" stroke-width="3"/>
+      <ellipse cy="10" rx="138" ry="20" fill="#92b5d8" stroke="#e6f6ff" stroke-width="5"/>
+      <path d="M-134 28Q0 61 134 28M-74 119Q0 136 74 119M-59 148Q0 162 59 148" fill="none" stroke="#214f94" stroke-width="6"/>
+      <use href="#lotus" transform="translate(0 85) scale(.49)"/>
+      <use href="#scroll" transform="translate(38 98) scale(.72)"/>
+      <use href="#scroll" transform="translate(-38 98) scale(-.72 .72)"/>
+    </g>
+  {% elif card.kind == 'body' %}
+    <use href="#lotus" transform="translate(450 99) scale(1.18)"/>
+    {% for s in [1,-1] %}
+      <g transform="translate(450 99) scale({{ s }} 1)">
+        <path d="M78 0H442M188 13H400" stroke="#1f4d93" stroke-width="3"/>
+        <use href="#scroll" transform="translate(89 0) scale(1.25)"/>
+        <use href="#scroll" transform="translate(89 0) scale(1 -1)"/>
+      </g>
+    {% endfor %}
+  {% else %}
+    <use href="#plate" transform="translate(450 235)"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+{% block page %}
+{% for side in ['top','bottom'] %}
+<svg class="fret {{ side }}" viewBox="0 0 1080 44">
+  <pattern id="key-{{ side }}" width="54" height="44" patternUnits="userSpaceOnUse">
+    <path d="M-1 35H44V9H10V24H30V19M44 35H55" fill="none" stroke="currentColor" stroke-width="5"/>
+  </pattern>
+  <rect width="1080" height="44" fill="url(#key-{{ side }})"/>
+</svg>
+{% endfor %}
+<header>
+  <strong>{{ brand }}</strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == 'ending' %}{{ china() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    {% if card.kind != 'ending' %}{{ china() }}{% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>第 {{ number }} 页　共 {{ total }} 页</footer>
+{% endblock %}

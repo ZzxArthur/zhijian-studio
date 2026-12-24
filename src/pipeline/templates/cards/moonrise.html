@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 116px; --text: 56px; --gold: #ffce76;
+    padding: 76px 94px 56px; color: #fff5e1; font-family: var(--serif);
+    background: linear-gradient(#151739, #2e2863 55%, #805084 86%, #232045);
+  }
+  header, footer, main { position: relative; }
+  header, footer { font-size: 33px; color: var(--gold); letter-spacing: .06em; }
+  header strong { display: flex; align-items: center; gap: 20px; font-size: 39px; }
+  article { text-align: center; }
+  h1 { letter-spacing: .035em; line-height: 1.32; }
+  p { margin-top: 38px; color: #ffe3ab; }
+  .cover main { margin-bottom: 510px; }
+  .sky { position: absolute; bottom: 0; left: 0; width: 1080px; height: 652px; }
+  footer { justify-content: center; gap: 29px; font-size: 30px; }
+  footer::before, footer::after { content: ""; height: 2px; width: 124px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  footer::after { transform: rotate(180deg); }
+  .body { --title: 90px; --text: 64px; background: linear-gradient(#1c1845, #46346e 54%, #1b1844); }
+  .body article { text-align: left; }
+  .body h1 { color: var(--gold); }
+  .body p { color: #fff8eb; text-wrap: wrap; line-height: 1.7; margin-top: 52px; }
+  .body .lights { width: 100%; height: calc(267px * var(--scale)); margin-bottom: 58px; }
+  .ending { --title: 73px; --text: 76px; background: linear-gradient(#1d1b42, #41356c 55%, #1b1a40); }
+  .ending .lights { width: 100%; height: calc(400px * var(--scale)); margin-bottom: 42px; }
+  .ending h1 { color: var(--gold); }
+  .ending p { color: #fff4dc; font-weight: 700; line-height: 1.46; }
+{% endblock %}
+{% macro evening() %}
+<svg class="{{ 'sky' if card.kind == 'cover' else 'lights' }}" viewBox="{{ '0 0 1080 652' if card.kind == 'cover' else '0 0 1080 324' if card.kind == 'body' else '0 0 1080 526' }}">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#fff4a9"/><stop offset=".5" stop-color="#ffc250"/>
+      <stop offset=".88" stop-color="#f56436"/><stop offset="1" stop-color="#af243c"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffa349" stop-opacity=".7"/><stop offset="1" stop-color="#ff8733" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonlight" x2=".2" y2="1">
+      <stop stop-color="#fff5bd"/><stop offset=".53" stop-color="#ffcd61"/><stop offset="1" stop-color="#f9934b"/>
+    </linearGradient>
+    <g id="moon">
+      <circle r="226" fill="url(#glow)"/>
+      <circle r="179" fill="none" stroke="#ffcc82" opacity=".58" stroke-width="2"/>
+      <circle r="158" fill="url(#moonlight)"/>
+      <path d="M-118 45Q-161-89-39-135" fill="none" stroke="#fff4bc" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="cloud" stroke="#ffcf81" fill="none" stroke-width="4.2" stroke-linecap="round">
+      <path d="M0 0H198Q234 0 234-24Q234-44 213-44Q197-44 197-30Q197-20 208-20M34-15H175C154-72 255-88 246-20H322M87-30H134Q153-61 184-62M154 15H287"/>
+    </g>
+    <g id="lamp">
+      <circle r="127" fill="url(#glow)"/>
+      <path d="M0 69v32" stroke="#ffc047" stroke-width="4"/>
+      <path d="M0 97l-13 60q13 10 26 0Z" fill="#ff7547"/>
+      <path d="M-4 110l-3 51M5 110l3 51M0 110v56" stroke="#ffbd57" stroke-width="2"/>
+      <circle cy="94" r="7" fill="#ffcb68"/>
+      <rect x="-39" y="-82" width="78" height="160" rx="6" fill="#742238" stroke="#ffab52" stroke-width="4"/>
+      <ellipse rx="89" ry="70" fill="url(#light)" stroke="#ffae58" stroke-width="3"/>
+      <g stroke="#ba3329" fill="none" stroke-width="2.8" opacity=".73">
+        <ellipse rx="60" ry="70"/><ellipse rx="28" ry="70"/>
+        <path d="M-45-55Q0-49 45-55M-45 55Q0 49 45 55"/>
+      </g>
+      <path d="M-38-66H38M-38 66H38" stroke="#ffe17a" stroke-width="8"/>
+    </g>
+    <g id="roof" stroke-linejoin="round">
+      <path d="M-159-14Q-113 8-14-59L0-77 14-59Q114 8 159-14Q144 18 77 21H-77Q-144 18-159-14" fill="#161532"/>
+      <path d="M-148-7Q-110 34 0 8Q105 34 148-7M-157-13Q-87-3 0-74Q86-3 157-13" stroke="#cf794a" stroke-width="3" fill="none"/>
+      <path d="M-113 17l32 19H81l32-19" fill="#171431"/>
+      <rect x="-85" y="32" width="170" height="78" fill="#161532"/>
+      {% for x in [-68,-43,-12,13,44] %}
+        <rect x="{{ x }}" y="35" width="22" height="38" fill="{{ '#d47540' if x == -43 else '#ffbd5a' }}"/>
+        <path d="M{{ x + 11 }} 34v44m-12-26h24" stroke="#713450" stroke-width="3"/>
+      {% endfor %}
+      <path d="M-108 81H108M-101 93H101M0-71V-104" stroke="#191735" stroke-width="5"/>
+      <circle cy="-96" r="6" fill="#191735"/>
+      <use href="#lamp" transform="translate(128 25) scale(.18)"/>
+      <use href="#lamp" transform="translate(-128 25) scale(.18)"/>
+    </g>
+    <g id="tower">
+      <use href="#roof" transform="translate(0 -155) scale(.68)"/>
+      <use href="#roof" transform="translate(0 -86) scale(.81)"/>
+      <use href="#roof"/>
+    </g>
+    <path id="star" d="M0-13Q1-1 10 0 1 1 0 14-1 1-10 0-1-1 0-13" fill="#fff0b2"/>
+    <clipPath id="round"><circle cx="540" cy="259" r="236"/></clipPath>
+  </defs>
+  {% if card.kind == 'cover' %}
+    {% for x,y in [(43,237),(233,104),(350,184),(418,56),(786,65),(881,247),(1017,103)] %}
+      <use href="#star" x="{{ x }}" y="{{ y }}"/>
+    {% endfor %}
+    <use href="#moon" x="601" y="252"/>
+    <use href="#cloud" transform="translate(714 196) scale(.88)"/>
+    <use href="#cloud" transform="translate(219 299) scale(.92)"/>
+    <path d="M0 414Q134 372 246 379T556 357Q689 329 833 363T1080 297V652H0" fill="#714473"/>
+    <path d="M0 488Q94 358 305 428T623 393T1080 368V652H0" fill="#412f62"/>
+    <use href="#tower" transform="translate(371 425) scale(.7)"/>
+    <use href="#tower" transform="translate(763 453) scale(1.26)"/>
+    <use href="#roof" transform="translate(104 466) scale(1.5)"/>
+    <use href="#roof" transform="translate(1086 449) scale(1.55)"/>
+    <use href="#roof" transform="translate(529 517) scale(1.12)"/>
+    <path d="M0 533Q254 518 513 534T1080 509V652H0Z" fill="#161532"/>
+    <path d="M-10 7Q41 97 129 107T307 78M923 56Q1036 130 1100 7" fill="none" stroke="#e59754" stroke-width="4"/>
+    {% for x,y,s in [(60,115,0.38),(163,185,0.93),(263,129,0.48),(984,151,0.82)] %}
+      <use href="#lamp" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+    {% endfor %}
+  {% elif card.kind == 'body' %}
+    <path d="M-10 7Q540 134 1090 7" fill="none" stroke="#faac54" stroke-width="5"/>
+    {% for x,y,s in [(70,62,0.46),(231,111,0.78),(387,110,0.56),(540,150,1),(693,110,0.56),(849,111,0.78),(1010,62,0.46)] %}
+      <use href="#lamp" transform="translate({{ x }} {{ y }}) scale({{ s }})"/>
+    {% endfor %}
+    <use href="#star" x="363" y="245"/>
+    <use href="#star" x="747" y="259"/>
+  {% else %}
+    <g clip-path="url(#round)">
+      <circle cx="540" cy="259" r="240" fill="#5b3f77"/>
+      <use href="#moon" x="493" y="241"/>
+      <use href="#tower" transform="translate(631 431) scale(1.12)"/>
+      <use href="#roof" transform="translate(391 420) scale(1.19)"/>
+    </g>
+    <circle cx="540" cy="259" r="239" stroke="#ffd780" stroke-width="4" fill="none"/>
+    <circle cx="540" cy="259" r="250" stroke="#ffd780" stroke-width="1.5" fill="none"/>
+    <use href="#cloud" transform="translate(38 285) scale(1.03)"/>
+    <use href="#cloud" transform="translate(1041 205) scale(-1.03 1.03)"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+{% block page %}
+{% if card.kind == 'cover' %}{{ evening() }}{% endif %}
+<header>
+  <strong>
+    <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
+      <path d="M49 37A24 24 0 1 1 24 3Q8 14 18 30T49 37M37 0Q38 14 50 15 38 16 37 30 35 16 25 15 35 14 37 0Z"/>
+    </svg>{{ brand }}
+  </strong>
+  <time>{{ day|replace("-", " · ") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind != 'cover' %}{{ evening() }}{% endif %}
+    <h1>{{ card.title }}</h1>
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer>第 {{ number }} 页　共 {{ total }} 页</footer>
+{% endblock %}

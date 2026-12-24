@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --ink: #1c142a; --red: #fc324e; --blue: #39cbe6; --yellow: #ffe74e; --page: #fff9e8;
+    --title: 122px; --text: 56px; --dots: rgba(211,70,15,.24);
+    padding: 55px 78px 58px; gap: 28px; color: var(--ink);
+    background: radial-gradient(var(--dots) 2.6px, transparent 3px) 2px 3px / 16px 16px,
+                var(--yellow);
+  }
+  header, footer { font-weight: 900; }
+  header strong, footer b {
+    border: 5px solid; box-shadow: 6px 6px; background: var(--page);
+    padding: 7px 25px; transform: skew(-8deg); font-size: 34px;
+  }
+  time, footer b { font: italic 900 34px "Liberation Sans", Arial, sans-serif; }
+  article { text-align: center; }
+  h1 {
+    font-weight: 900; -webkit-text-stroke: .027em; line-height: 1.14;
+    text-shadow: .036em .036em var(--page), .066em .066em var(--red);
+  }
+  p { font-weight: 700; line-height: 1.46; }
+  .burst { width: 100%; height: 418px; margin: 32px 0; }
+  footer { gap: 25px; padding-inline: 5px 11px; }
+  footer i {
+    flex: 1; height: 22px; transform: skew(-20deg);
+    background: repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 20px);
+  }
+  footer b { font-style: normal; }
+  .body {
+    --title: 94px; --text: 65px; --dots: rgba(37,41,127,.22);
+    background-color: {{ '#34cce2' if number % 2 == 0 else '#ff8297' }};
+  }
+  .body h1 { text-align: left; text-shadow: .036em .036em var(--page), .066em .066em var(--yellow); }
+  .body p, .ending p {
+    position: relative; padding: 56px; margin: 59px 14px 82px 0;
+    border: 8px solid; border-radius: 64px; box-shadow: 14px 14px;
+    background: var(--page); text-align: left; text-wrap: pretty; line-height: 1.54;
+  }
+  .body p::after {
+    content: ""; position: absolute; top: calc(100% - 10px); left: 112px;
+    width: 82px; height: 80px; border: 8px solid; border-top: 0; border-radius: 0 0 100% 0;
+    transform: skew(-20deg); background: inherit; box-shadow: 14px 10px;
+  }
+  .ending { --title: 76px; --text: 81px; }
+  .ending p { text-align: center; margin-bottom: 20px; line-height: 1.38; text-wrap: balance; }
+  .reaction { width: 100%; height: 293px; margin: 0 0 46px; }
+{% endblock %}
+{% block page %}
+<header>
+  <strong>{{ brand }}</strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main>
+  <article>
+    {% if card.kind == 'ending' %}
+    <svg class="reaction" viewBox="0 0 800 315" stroke="var(--ink)" stroke-width="10" stroke-linejoin="round">
+      <path fill="var(--red)" d="M43 251L118 195L53 118L194 131L142 36L274 104L346 8L384 82L532 17L556 89L738 53L675 156L782 207L630 216L685 283L526 262L444 299L339 266L158 301L188 237Z"/>
+      <g transform="rotate(-7 395 165)" fill="var(--page)">
+        {% for x in (317,485) %}
+        <ellipse cx="{{ x }}" cy="167" rx="89" ry="128"/>
+        <ellipse cx="{{ x+26 }}" cy="181" rx="43" ry="75" fill="var(--ink)"/>
+        <circle cx="{{ x+38 }}" cy="148" r="17" stroke="none"/>
+        <circle cx="{{ x+31 }}" cy="186" r="7" stroke="none"/>
+        {% endfor %}
+      </g>
+      <g fill="var(--blue)" transform="rotate(13 618 161)">
+        <path d="M600 10H672L647 164H613Z"/>
+        <circle cx="625" cy="217" r="28"/>
+      </g>
+    </svg>
+    {% endif %}
+    <h1>{{ card.title }}</h1>
+    {% if card.kind == 'cover' %}
+    <svg class="burst" viewBox="0 0 940 460" fill="var(--ink)" stroke="var(--ink)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <circle cx="7" cy="7" r="3.8" fill="var(--ink)" stroke="none"/>
+        </pattern>
+        <path id="boom" d="M20 282L143 219L35 139L230 157L147 56L312 113L302 12L420 88L499 24L516 100L724 18L690 106L882 57L810 169L924 181L807 259L895 336L721 325L732 412L598 358L554 434L457 363L301 434L308 366L112 420L185 322L51 346L93 296Z"/>
+      </defs>
+      <use href="#boom" transform="translate(9 12)"/>
+      <use href="#boom" fill="var(--red)"/>
+      <use href="#boom" fill="url(#dots)" opacity=".42" stroke="none"/>
+      <path d="M142 291L265 239L176 188L359 192L334 88L417 137L472 87L537 152L703 107L682 146L821 109L762 188L851 216L701 262L800 301L600 293L534 377L459 300L235 369L249 303Z" fill="var(--page)" stroke="none"/>
+      <g transform="translate(26 25) scale(.94) rotate(-18 427 243)">
+        <path d="M327 249L412 257L399 307L427 317L420 341L399 342L414 407Q401 434 345 415L332 351L345 304Z" fill="var(--blue)"/>
+        <path d="M347 316L392 322L408 407L388 414Z" fill="url(#dots)" stroke="none"/>
+        <path d="M293 190Q211 232 289 292L329 289L336 194Z" fill="var(--ink)"/>
+        <rect x="280" y="171" width="155" height="138" rx="48" fill="var(--blue)"/>
+        <path d="M289 266L419 261L410 304H318Z" fill="url(#dots)" stroke="none"/>
+        <path d="M310 224V196M332 196V224M355 196V224" fill="none" stroke-width="7"/>
+        <path d="M387 166Q499 159 601 62L602 397Q498 316 387 312Z" fill="var(--page)"/>
+        <path d="M393 269Q460 267 544 266L574 364Q492 311 393 306Z" fill="var(--blue)" stroke="none"/>
+        <path d="M392 286Q468 286 550 299L580 367Q496 311 392 306Z" fill="url(#dots)" stroke="none"/>
+        <ellipse cx="594" cy="230" rx="89" ry="173" fill="var(--red)"/>
+        <ellipse cx="598" cy="230" rx="62" ry="143"/>
+        <path d="M557 124Q590 43 623 98M631 109L641 127" stroke="var(--page)" fill="none" stroke-width="7"/>
+        <path d="M539 202L583 175V282L540 255" fill="var(--page)" stroke="none"/>
+        <ellipse cx="582" cy="229" rx="25" ry="53" fill="var(--yellow)"/>
+      </g>
+      <path d="M704 123L789 36L801 90L918 49L783 151L773 109Z" fill="var(--yellow)"/>
+      <path d="M718 230L802 205L796 248L907 283L754 281L766 241Z" fill="var(--blue)"/>
+      <path d="M214 284L108 253M225 247L157 209M263 396L184 425M232 336L182 339" stroke-width="11"/>
+    </svg>
+    {% endif %}
+    <p>{{ card.body }}</p>
+  </article>
+</main>
+<footer><i></i><b>{{ '%02d / %02d'|format(number, total) }}</b></footer>
+{% endblock %}

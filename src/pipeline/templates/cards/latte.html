@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block styles %}
+  body {
+    --title: 114px; --text: 56px; --paper: #fff0cc; --bean: #43271f; --accent:#9f4325;
+    padding: 56px 84px 0; gap: 30px; color: var(--bean); background: var(--paper);
+    font-family: var(--serif);
+  }
+  header { border-bottom: 2px solid; padding-bottom: 23px; }
+  header strong { display: flex; align-items: center; gap: 15px; font-size: 36px; }
+  time, .folio { font: bold 32px Georgia, "Liberation Serif", serif; letter-spacing:.05em; }
+  main { text-align: center; }
+  h1 { font-weight: 900; -webkit-text-stroke: .017em; line-height: 1.3; }
+  p { color: var(--accent); margin-top: 42px; font-weight: 700; line-height: 1.55; }
+  footer { position: relative; margin: 0 -84px; }
+  .folio { position: absolute; bottom: 0; left: 84px; background: var(--paper); border-radius: 16px 16px 0 0; padding: 13px 26px; }
+  .grain { position: absolute; inset: 0; z-index: 2; opacity: .2; mix-blend-mode: multiply; }
+  .body { --title: 97px; --text: 64px; }
+  .body article { text-align: left; }
+  .body h1 { color: var(--accent); }
+  .body p { font-family: var(--sans); color: var(--bean); font-weight: 500; line-height: 1.65; text-wrap: pretty; }
+  .ending { --title: 76px; --text: 82px; background:#523027; color: var(--paper); }
+  .ending h1 { color:#ffbd80; }
+  .ending p { color: var(--paper); line-height: 1.44; }
+  .ending .folio { color:var(--bean); }
+{% endblock %}
+{% set cover = card.kind == 'cover' %}
+{% set ending = card.kind == 'ending' %}
+{% block page %}
+<svg width="1080" height="1440" class="grain">
+  <defs>
+    <pattern id="flecks" width="160" height="160" patternUnits="userSpaceOnUse">
+      <filter id="tooth"><feTurbulence baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+      <rect width="160" height="160" filter="url(#tooth)"/>
+    </pattern>
+    <pattern id="cloth" width="78" height="78" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <rect width="78" height="78" fill="#b9cda8"/>
+      <path d="M0 0H39V78H0ZM60 0h3v78h-3Z" fill="#31755c" opacity=".7"/>
+      <path d="M0 0V39H78V0ZM0 60v3h78v-3Z" fill="#185441" opacity=".57"/>
+    </pattern>
+    <g id="bean" stroke="#43271f" stroke-width="4">
+      <ellipse rx="19" ry="28" fill="#a95126"/>
+      <path d="M0-26C-19-4 14 0 0 26C22-2-9-7 0-26" fill="#4c2b1d"/>
+      <path d="M-11-15Q-19-6-9 9" stroke="#eda969" fill="none"/>
+    </g>
+    <g id="cup" stroke="#42261e" stroke-width="6" stroke-linejoin="round">
+      <ellipse cx="3" cy="154" rx="291" ry="110" fill="#342217" stroke="none" opacity=".35"/>
+      <ellipse cy="133" rx="285" ry="117" fill="#385644"/>
+      <ellipse cy="119" rx="289" ry="116" fill="#fff9d9"/>
+      <ellipse cy="120" rx="266" ry="100" fill="#78a682" stroke="#274b38"/>
+      <ellipse cx="36" cy="119" rx="211" ry="83" fill="#3f7758" stroke="none"/>
+      <path d="M155 11C315-119 344 107 143 121L155 80C276 75 274-44 167 38Z" fill="#fff8dd"/>
+      <path d="M-203-42Q-193 82-115 145C-71 185 78 185 119 142Q185 77 203-42" fill="#fffae2"/>
+      <path d="M91 44Q126 86 2 170Q170 180 199-15Z" fill="#ecc190" stroke="none"/>
+      <path d="M-177 59C-76 150 103 130 175 55" fill="none" stroke="#b14c2d" stroke-width="19"/>
+      <path d="M-157 94C-79 165 89 155 153 90" fill="none" stroke="#b14c2d" stroke-width="5"/>
+      <ellipse cy="-45" rx="203" ry="101" fill="#fff9e7"/>
+      <ellipse cy="-43" rx="182" ry="82" fill="#ebbc82" stroke="#a44b2a"/>
+      <ellipse cy="-35" rx="177" ry="74" fill="#a64821" stroke="none"/>
+      <ellipse cy="-33" rx="161" ry="66" fill="#d6813b" stroke="none"/>
+      <g transform="translate(0 -36) scale(1 .54) rotate(24)" stroke="none" fill="#fff2ce">
+        {% for side in [-1,1] %}
+        <g transform="scale({{side}} 1)">
+          {% for i in range(6) %}
+          <path d="M0 {{98-i*22}} Q{{142-i*13}} {{77-i*20}} {{121-i*13}} {{ -41-i*11}} Q{{103-i*9}} {{35-i*15}} 0 {{77-i*22}}"/>
+          {% endfor %}
+        </g>
+        {% endfor %}
+        <path d="M0-83C-55-135-74-79-41-53L-5-22L0 129L6-22L42-53C76-82 53-134 0-83"/>
+      </g>
+      <g fill="#ffdf96" stroke="none">
+        {% for i in range(15) %}
+        <circle cx="{{i*18-137}}" cy="{{ -26-(i*18-137)**2 / 470}}" r="{{2 + i%3}}"/>
+        {% endfor %}
+      </g>
+      <g transform="translate(-39 -158)" fill="none" stroke="{{'#bb6c42' if not ending else '#ffe2b3'}}" stroke-width="8" stroke-linecap="round">
+        <path d="M-47-10C-10-50-98-62-54-110M0-10C55-68-42-75 12-148M52-16C92-55 10-58 70-116"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#flecks)"/>
+</svg>
+<header>
+  <strong><svg width="66" height="56" viewBox="-33 -28 66 56"><use href="#bean" transform="translate(-11 4) rotate(-40) scale(.83)"/><use href="#bean" transform="translate(12 -3) rotate(35) scale(.81)"/></svg>{{ brand }}</strong>
+  <time>{{ day|replace("-", " / ") }}</time>
+</header>
+<main><article>
+  {% if ending %}
+  <svg width="912" height="312" viewBox="0 0 912 312"><use href="#cup" transform="translate(456 169) scale(.54)"/></svg>
+  {% endif %}
+  <h1>{{ card.title }}</h1>
+  {% if card.kind == 'body' %}
+  <svg width="912" height="55" viewBox="0 0 912 55" style="margin-top:42px">
+    <path d="M0 28H658M856 28H912" stroke="#aa5a38" stroke-width="3"/>
+    {% for i in range(3) %}<use href="#bean" transform="translate({{703+i*54}} 27) rotate({{50 if i!=1 else -42}}) scale(.8)"/>{% endfor %}
+  </svg>
+  {% endif %}
+  <p>{{ card.body }}</p>
+</article></main>
+<footer>
+  {% set top = 0 if cover else 463 %}
+  <svg width="1080" height="{{616-top}}" viewBox="0 {{top}} 1080 {{616-top}}">
+    <path d="{{'M0 330L1080 101' if cover else 'M0 497L1080 468'}}V616H0Z" fill="url(#cloth)" stroke="#452720" stroke-width="5"/>
+    {% if cover %}
+    <use href="#cup" transform="translate(689 323)"/>
+    <g transform="translate(241 392) rotate(-21)" stroke="#542a1b" stroke-width="5">
+      <path d="M-172-71H148L119 103H-172Z" fill="#392a1f" opacity=".28"/>
+      <path d="M-186-89H140V82H-186Z" fill="#ffe9b1"/>
+      <path d="M-166-71H118V64H-166Z" stroke-dasharray="8 7" stroke="#b76c44" stroke-width="3" fill="none"/>
+      <g transform="translate(-35 -20) rotate(14)">
+        <path fill="#d87924" d="M-142 65Q-115-5-122-46L-56-82L81-70L126-21L152 51Q25 0-13 17Z"/>
+        <path fill="#ee9d3e" d="M-117 2Q-97-31-130-56Q-103-91-52-87L-13-3Q-68 21-117 2ZM111-6Q106-39 132-56Q119-86 58-95L15-10Q65 17 111-6Z"/>
+        <path fill="#ffb74c" d="M-76-99Q-30-129 66-104Q68-34 29 21L-22 25Q-74-18-76-99Z"/>
+        <path d="M-43-85Q-33-36-17-22M-25-91Q-17-37-2-25M-87-61L-78-32M77-62L71-35" stroke="#ffe6a1" stroke-width="8" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+    <use href="#bean" transform="translate(385 512) rotate(56)"/>
+    <use href="#bean" transform="translate(452 536) rotate(-26) scale(.8)"/>
+    {% endif %}
+  </svg>
+  <span class="folio">{{ "%02d"|format(number) }} / {{ "%02d"|format(total) }}</span>
+</footer>
+{% endblock %}

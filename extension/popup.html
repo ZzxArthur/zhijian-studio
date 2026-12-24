@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>纸间同步助手</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 336px;
+        background: #faf8f3;
+        color: #2e2a23;
+        padding: 19px;
+        font:
+          14px/1.55 system-ui,
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 17px;
+      }
+      h1 {
+        margin: 0;
+        font:
+          600 19px 'Songti SC',
+          serif;
+      }
+      header span {
+        font-size: 12px;
+        margin-left: auto;
+        color: #865139;
+      }
+      header span::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: currentColor;
+        margin-right: 5px;
+        border-radius: 50%;
+      }
+      header span.online {
+        color: #327356;
+      }
+      section {
+        background: #fffefa;
+        border: 1px solid #e5e0d8;
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+      }
+      small {
+        color: #85796a;
+        font-size: 12px;
+      }
+      p {
+        margin: 3px 0;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      #latest {
+        font-size: 15px;
+        font-weight: 550;
+      }
+      #previous {
+        border-top: 1px solid #eee8e0;
+        margin-top: 11px;
+        padding-top: 9px;
+      }
+      button {
+        display: block;
+        cursor: pointer;
+        font: inherit;
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 22px;
+        margin-top: 9px;
+        color: #fffefa;
+        background: #a43e2c;
+        border: 1px solid transparent;
+      }
+      #open {
+        background: #fffefa;
+        color: #53463c;
+        border-color: #dad3c9;
+      }
+      button:hover {
+        filter: brightness(0.96);
+      }
+      button:disabled {
+        color: #8d857d;
+        background: #eae6df;
+        cursor: default;
+      }
+      #hint {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: #796e63;
+        text-align: center;
+      }
+    </style>
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img width="28" height="28" src="mark.svg" alt="" />
+      <h1>纸间同步助手</h1>
+      <span id="status">连接中</span>
+    </header>
+    <section>
+      <small>最近一期</small>
+      <p id="latest">正在读取…</p>
+      <div id="previous" hidden>
+        <small id="platform"></small>
+        <p id="cached"></p>
+      </div>
+    </section>
+    <button id="retry" disabled>重填最近一次待同步内容</button>
+    <button id="open">打开纸间编辑室</button>
+    <p id="hint" role="status">只填写编辑页，请核对后手动发布。</p>
+  </body>
+</html>
