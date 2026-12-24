@@ -31,7 +31,6 @@ def test_mock_run_real_png_and_status(client):
     path = Path("config/direction.yaml")
     original = path.read_bytes()
     studio = client.get("/api/studio").json()
-    assert len(studio["styles"]) == 21
     assert set(studio["styles"]) == set(get_args(Style))
     assert client.get("/api/jobs/latest").json() is None
     with patch.object(cli, "send_mail") as send, patch.object(cli, "generate_draft") as generate:

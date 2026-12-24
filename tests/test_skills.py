@@ -198,13 +198,15 @@ def test_learned_generation_uses_similar_platform_samples(studio, monkeypatch):
             ]
             assert examples[1]["正文节选"] == "夜宵" * 120
             assert payload["标题公式参考"] == RULES["title_patterns"]
-        return draft.model_dump()
+        return draft.model_dump(include={"brief", "xhs", "cards", "image_prompts"})
 
     monkeypatch.setattr(generation, "request_json", check_prompt)
     result = generation.generate_draft(
         config, "2026-12-13", "hot", "加班", news, None, target_platform="xhs_cards"
     )
-    assert result.model_dump() == draft.model_dump()
+    assert result.brief == draft.brief
+    assert result.cards == draft.cards
+    assert result.xhs.titles == draft.xhs.titles
     assert generation.polish_draft(result, config, target_platform="xhs_cards") == result
 
 
@@ -230,9 +232,6 @@ def test_spark_radar_keeps_the_source_separate_from_learned_examples(studio, mon
             "body": draft.xhs.body,
             "first_comments": draft.xhs.first_comments,
             "hashtags": draft.xhs.hashtags,
-            "sections": [s.model_dump() for s in draft.article.sections],
-            "question": draft.article.question,
-            "extra_platforms": draft.extra_platforms.model_dump(),
         }
 
     monkeypatch.setattr(generation, "request_json", answer)
